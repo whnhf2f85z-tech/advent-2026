@@ -91,7 +91,7 @@ export const CONFIG = {
   // TEMPORARY, for building and testing together: every door opens, no countdown, and each
   // puzzle behaves as if it were its own day (credit and hints work). Progress is stored apart.
   // ⚠ Set to false before giving the calendar to him (validate.js reminds you).
-  playground: true,
+  playground: false,
   playgroundStorageNamespace: 'advent2026:playground:v1',
 
   storageNamespace: 'advent2026:v1',
