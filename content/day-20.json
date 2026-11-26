@@ -1,0 +1,43 @@
+{
+  "type": "cipher",
+  "title": "*Dearest* …",
+  "intro": "A secret message, locked with a keyword nobody will tell you. But you do know how it begins.",
+  "payload": {
+    "question": "The message begins with **DEAREST**. Find the keyword, decode it, then type the answer it gives you.",
+    "ciphertext": "SVACM FXEZL ZBLSJ WOFVQ XWVKP GJMIY OFBOI XEGRQ IICZT UCFXA ZKPIE IPCCZ LRFGV AVMES CCYQQ IISFO CAYIU KUYBV PRYRT AGQPJ TSMNR HNECQ FXWVP WIAXN FUWTU EKVTZ SVWHD EFVQI G",
+    "tool": "vigenere",
+    "toolAsHint": true,
+    "spaced": "SVACMFX EZLZB LSJ WOFVQ XWV KPG JMIYOFB OIXEG RQIIC ZT UCFX AZKP I EIPC CZLR FGVAVME SCCY QQII SFOCA YIUK UYBVP RYRTAGQPJ TSM NRHNEC QF XWV PWIAX NFUWT UEKV TZ SVWH DE FVQIG"
+  },
+  "hints": [
+    {
+      "unlock": "spacing",
+      "text": "You can now see the code word by word: switch above the code."
+    },
+    "It’s a Vigenère cipher: each keyword letter shifts one letter of the message, with A = 0 (no shift), B = 1 … Z = 25. Line the code up with DEAREST and count how far each letter moved.",
+    {
+      "unlock": "tool",
+      "text": "Here’s a decoder: type a keyword and watch the message change."
+    },
+    "The keyword starts with PRA."
+  ],
+  "answer": {
+    "salt": "51b53e772141351d",
+    "hashes": [],
+    "fuzzy": [
+      {
+        "v": "X35UJdyigrio",
+        "d": 1
+      },
+      {
+        "v": "X35UJdyi1qOiSg==",
+        "d": 1
+      },
+      {
+        "v": "Rn9Ccd2uhaOhSn0CLQ==",
+        "d": 1
+      }
+    ]
+  },
+  "layout": "medium"
+}

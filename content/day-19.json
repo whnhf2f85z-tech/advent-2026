@@ -1,0 +1,28 @@
+{
+  "type": "astrogrid",
+  "title": "Mining the *Asteroid*",
+  "intro": "A probe has scanned an asteroid, but most of the readings were lost on the way back to Earth. Rebuild the full scan: every cell can be worked out from the others.",
+  "card": {
+    "eyebrow": "Cube logic · 7 × 7 × 7",
+    "title": "Complete the *scan.*",
+    "how": [
+      "Tap a cell to see its line through the asteroid: the partner on the opposite face is in gold.",
+      "Fill in every missing depth. The legend above the net says what each one means.",
+      "Check my scan tells you how many are wrong. The complete scan opens the door."
+    ]
+  },
+  "payload": {
+    "size": 7,
+    "faces": {
+      "top": "-...-..........2.....-6..2..-.65.-.3-2....6......",
+      "left": "...5....-...-.......2......5---..5...4-...-....-.",
+      "front": "....-............-1--...........-.1.-........5...",
+      "right": "--..-64..--3....-.44-.6.3-4--.......-...4S6..5-3.",
+      "back": ".......-6..--................3.3....-..1......4..",
+      "bottom": "..1--.-........-..3.6..-...-5.....-6-......6.5..."
+    },
+    "solution": "HXdFeZzniau2LB0ZJNjr+bNAYgoqze+Fr1Z8ADXT7YqzRh8NL9zjh4O0PGYSKcf+ka1Eawg73fKWvk5pVWaLvZaoVXp3Pd3y84C6QwcQJtzmmrRRdRAk0OuYoUxrazPC+IKySGUbJd3M4Ye1SGQeJ8njis5VfwBij67E6kB0Ci7F4oeuQnkRLCHe4uCxRWRvO9Tsi61Ydgo5vPOVtEh9Fz/T6ZrEQnoKG0TK752jRnoSKN6i2+YNNgIz3eiC2EtxAz3T+4erU354GCDW+4epVHUUNcj5lLVZHRAo0+mAr0xwCiTEgpurRkN3DyLN5JT9BDxaN9rkl6xFcXdb2/SLtztsGj/K7oG5vEN3AyTK65quUW8ALMj4nLEpchE4ye2Bq1h8BzjW5YuXvQwnXWGRp5yoVhQKMdP6jqpaYAwzz/WSuUETEyLY5P3qokdrCSfZ8Y2nV3cbJs7q769GdA473+GfulpmTQ=="
+  },
+  "hints": [],
+  "doneTitle": "Ore-some *work.*"
+}

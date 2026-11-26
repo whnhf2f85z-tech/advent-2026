@@ -1,0 +1,148 @@
+{
+  "type": "exports",
+  "title": "Made *Abroad*",
+  "intro": "Every country has a shopping list it sells to the rest of the world. Here is one of them. Can you tell whose it is?",
+  "payload": {
+    "year": 2023,
+    "source": "UN Comtrade via TrendEconomy, 2023",
+    "sectors": {
+      "precious": {
+        "label": "Precious metals",
+        "color": "#C4A465"
+      },
+      "textiles": {
+        "label": "Cotton and clothing",
+        "color": "#7A2232"
+      },
+      "metals": {
+        "label": "Copper",
+        "color": "#A86B48"
+      },
+      "fuels": {
+        "label": "Energy",
+        "color": "#4A3B2E"
+      },
+      "food": {
+        "label": "Food and farming",
+        "color": "#3A5E48"
+      },
+      "machines": {
+        "label": "Vehicles and machinery",
+        "color": "#44546A"
+      },
+      "other": {
+        "label": "Everything else",
+        "color": "#DDD4C4"
+      }
+    },
+    "products": [
+      {
+        "name": "Gold",
+        "sector": "precious",
+        "usd": 8150000000
+      },
+      {
+        "name": "Other precious metals",
+        "sector": "precious",
+        "usd": 190000000
+      },
+      {
+        "name": "Cotton yarn",
+        "sector": "textiles",
+        "usd": 1430000000
+      },
+      {
+        "name": "Knitted clothing",
+        "sector": "textiles",
+        "usd": 693000000
+      },
+      {
+        "name": "T-shirts",
+        "sector": "textiles",
+        "usd": 407000000
+      },
+      {
+        "name": "Other cotton goods",
+        "sector": "textiles",
+        "usd": 250000000
+      },
+      {
+        "name": "Refined copper",
+        "sector": "metals",
+        "usd": 543000000
+      },
+      {
+        "name": "Copper wire",
+        "sector": "metals",
+        "usd": 369000000
+      },
+      {
+        "name": "Other copper goods",
+        "sector": "metals",
+        "usd": 368000000
+      },
+      {
+        "name": "Natural gas",
+        "sector": "fuels",
+        "usd": 533000000
+      },
+      {
+        "name": "Other fuels",
+        "sector": "fuels",
+        "usd": 435000000
+      },
+      {
+        "name": "Fruit and nuts",
+        "sector": "food",
+        "usd": 594000000
+      },
+      {
+        "name": "Wheat flour",
+        "sector": "food",
+        "usd": 455000000
+      },
+      {
+        "name": "Dried beans and peas",
+        "sector": "food",
+        "usd": 355000000
+      },
+      {
+        "name": "Fresh vegetables",
+        "sector": "food",
+        "usd": 253000000
+      },
+      {
+        "name": "Machinery",
+        "sector": "machines",
+        "usd": 505000000
+      },
+      {
+        "name": "Car bodies",
+        "sector": "machines",
+        "usd": 342000000
+      },
+      {
+        "name": "Other vehicles and parts",
+        "sector": "machines",
+        "usd": 200000000
+      },
+      {
+        "name": "Everything else",
+        "sector": "other",
+        "usd": 4945000000,
+        "note": "Lots of smaller goods from many different sectors."
+      }
+    ],
+    "doneLine": "Gold, cotton and fruit: a Silk Road shopping list."
+  },
+  "hints": [
+    "It was part of the Soviet Union until 1991.",
+    "It’s one of only two “doubly landlocked” countries in the world."
+  ],
+  "doneTitle": "Found it, *on the Silk Road.*",
+  "layout": "wide",
+  "answer": {
+    "salt": "8e61d24491a8d3a5",
+    "country": "ahk="
+  }
+}

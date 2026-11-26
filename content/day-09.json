@@ -1,0 +1,32 @@
+{
+  "type": "photomap",
+  "title": "Where Was *This?*",
+  "intro": "This handsome fellow posed for a photo once. Do you remember where? Drop a pin within 3 km of the spot.",
+  "card": {
+    "eyebrow": "Photo and map",
+    "title": "Pin the *spot.*",
+    "how": [
+      "Look closely at the photo. Tap it to enlarge.",
+      "Zoom into the map and drop your pin.",
+      "Within 3 km of the spot opens the door."
+    ]
+  },
+  "payload": {
+    "image": "photo.jpg",
+    "question": "Where was this photo taken?",
+    "radiusKm": 3,
+    "start": {
+      "lat": 10,
+      "lon": 15,
+      "zoom": 2
+    }
+  },
+  "hints": [
+    "Think of a long trip, far south of the equator.",
+    "A coastal walk, where the land runs out into the ocean."
+  ],
+  "answer": {
+    "salt": "84b093a607893ce8",
+    "at": "ZD8UYJSgkOL6BTdWZsrl1vx/"
+  }
+}

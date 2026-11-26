@@ -1,0 +1,139 @@
+{
+  "type": "workshop",
+  "title": "The Chocolatier’s *Workshop*",
+  "intro": "Christmas Eve. The Christmas order is locked in Maître Bestie’s safe, and the code is hidden around the workshop.",
+  "hero": "wall-safe.jpg",
+  "difficultyNote": "about 30–40 min",
+  "rules": {
+    "today": "Open the vault today to earn it. Hints cost {price}. Your progress is saved as you go.",
+    "solved": "Opened on the day{hints}. Replays are just for fun."
+  },
+  "layout": "wide",
+  "doneTitle": "The vault is *open.*",
+  "payload": {
+    "walls": {
+      "counter": "wall-counter.jpg",
+      "back": "wall-back.jpg",
+      "safe": "wall-safe.jpg",
+      "safeOpen": "wall-safe-open.jpg"
+    },
+    "photo": "photo.jpg",
+    "message": "Maître Bestie wanted me to tell you that he is very proud of you. Twenty-five doors, a few hundred clues, and one very suspicious poodle. Go and spend your well-deserved fund. And save me one praline (or more). Here’s to many more Decembers.",
+    "messagePhoto": null,
+    "note": "Gone home for Christmas. The code is where it always is… one digit in each colour, around the workshop. Don’t eat the pralines.",
+    "noteClue": "One digit in each colour, around the workshop.",
+    "recipe": {
+      "title": "Spiced Christmas truffles",
+      "items": [
+        [
+          "cocoa nibs",
+          "12 g"
+        ],
+        [
+          "hazelnuts",
+          "40 g"
+        ],
+        [
+          "cinnamon",
+          "3 g"
+        ],
+        [
+          "vanilla",
+          "1 g"
+        ],
+        [
+          "star anise",
+          "2 g"
+        ]
+      ],
+      "margin": "Drawer: the three spices, lightest first."
+    },
+    "chalkboard": "Today’s specials: hot chocolate, gingerbread, cinnamon stars.",
+    "chess": {
+      "fen": "r1b3k1/1p3p1p/p1n5/8/6Q1/8/PB3PPP/5RK1 w - - 0 1",
+      "text": "The rank of the square the mating piece lands on is the green digit."
+    },
+    "tray": {
+      "rows": [
+        [
+          5
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "cols": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    "hints": {
+      "drawer": [
+        "The margin note says which ingredients matter, and in what order.",
+        "Only three are spices: vanilla, star anise and cinnamon. Sort them by weight."
+      ],
+      "chalk": [
+        "The torch shows ink you can’t see in normal light.",
+        "Try it on the chalkboard."
+      ],
+      "chess": [
+        "Look at the long diagonal from your bishop on b2.",
+        "The queen can reach g7, and the bishop protects her there."
+      ],
+      "photo": [
+        "Finish the top row first, then leave it alone.",
+        "Then the left column; the last four tiles go round in a circle."
+      ],
+      "vault": [
+        "Each digit goes on the dial of its own colour. Your notebook already lists them in dial order."
+      ]
+    },
+    "host": {
+      "image": "img/cal/bestie.jpg",
+      "name": "Maître Bestie",
+      "line": "Master chocolatier · Zürich · very good boy",
+      "alt": "Maître Bestie, a curly apricot poodle in a white chef’s jacket and toque, at his marble counter"
+    }
+  },
+  "hints": [],
+  "answer": {
+    "salt": "623dde4056f744c7",
+    "code": "BiFOMw==",
+    "drawer": "R3UYaYurlPyrRjIYKoK5hq9KZ114mQ=="
+  }
+}

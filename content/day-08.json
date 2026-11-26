@@ -1,0 +1,56 @@
+{
+  "type": "cipher",
+  "title": "Dots and *Dashes*",
+  "intro": "A message is coming in over the radio. Listen closely: it’s in Morse code.",
+  "payload": {
+    "question": "Play the message as often as you like, write down the dots and dashes, decode them, then type the answer.",
+    "audio": "morse",
+    "morse": "R2kZOcihgLu7WHIfOcjnk/pZbh460/GSvVNoTyfR7Y6oRWQWPsmigYW6Wn0YNcXmn/VUbxo70P2NvFNkSCXc4oOnRmsfPw==",
+    "tool": "morse",
+    "toolAsHint": true
+  },
+  "hints": [
+    {
+      "unlock": "slow",
+      "label": "Slow",
+      "text": "Plays the message at half speed."
+    },
+    {
+      "unlock": "tool",
+      "label": "Morse alphabet",
+      "text": "The full table is now under the player."
+    },
+    {
+      "unlock": "written",
+      "label": "Written out",
+      "text": "The dots and dashes now appear under the player."
+    },
+    {
+      "label": "Answer word",
+      "text": "The message has four words. The last one is the answer."
+    }
+  ],
+  "answer": {
+    "salt": "c530d2ae50c5511a",
+    "hashes": [],
+    "fuzzy": [
+      {
+        "v": "F2MXMZPqzOw=",
+        "d": 1
+      },
+      {
+        "v": "F2MXIJ38yQ==",
+        "d": 1
+      },
+      {
+        "v": "F2MXMZPqzOA=",
+        "d": 1
+      },
+      {
+        "v": "F2MXIJ38xQ==",
+        "d": 1
+      }
+    ]
+  },
+  "layout": "medium"
+}

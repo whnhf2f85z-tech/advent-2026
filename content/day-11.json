@@ -1,0 +1,76 @@
+{
+  "type": "handwriting",
+  "title": "Three Little *Words*",
+  "intro": "Three little words, in two languages and three steps. Write them from memory in Russian, then in Mandarin, and finally: listen closely.",
+  "card": {
+    "eyebrow": "Memory and writing · three steps",
+    "title": "Remember it, then *write it.*",
+    "how": [
+      "A short phrase is shown for 30 seconds. Remember it.",
+      "Write it from memory: Russian first, then Mandarin.",
+      "Last, pick the phrase you hear. All three steps open the door."
+    ]
+  },
+  "payload": {
+    "steps": [
+      {
+        "title": "Russian",
+        "language": "ru"
+      },
+      {
+        "title": "Mandarin",
+        "language": "zh",
+        "input": "candidates"
+      },
+      {
+        "title": "Listening",
+        "language": "zh",
+        "input": "listen",
+        "options": [
+          {
+            "text": "我爱你",
+            "reading": "wǒ ài nǐ",
+            "meaning": "I love you",
+            "audio": "clip-5.m4a"
+          },
+          {
+            "text": "你爱我",
+            "reading": "nǐ ài wǒ",
+            "meaning": "you love me",
+            "audio": "clip-4.m4a"
+          },
+          {
+            "text": "我想你",
+            "reading": "wǒ xiǎng nǐ",
+            "meaning": "I miss you",
+            "audio": "clip-2.m4a"
+          },
+          {
+            "text": "我爱他",
+            "reading": "wǒ ài tā",
+            "meaning": "I love him",
+            "audio": "clip-3.m4a"
+          },
+          {
+            "text": "我喜欢茶",
+            "reading": "wǒ xǐhuan chá",
+            "meaning": "I like tea",
+            "audio": "clip-1.m4a"
+          }
+        ]
+      }
+    ],
+    "showSeconds": 30,
+    "againSeconds": 15,
+    "againRappen": 2
+  },
+  "hints": [],
+  "answer": {
+    "salt": "caf79fc482f9fd4d",
+    "steps": [
+      "H2VXNsKwgO7l/PRFzUVcMkTGg9ibevI1Vez+pbw/Eo6oRTEWO4CrmoDuQSdEf42wzeIRbxNh0vCSvhJ0DyKfrcj0DDFAX7/p",
+      "H2VXNsKwgO7lytP0+nY8WCnXcU9ohreFs1UlEi/U89noC29RO4ixm8X2ICfbljw6MAyXvso2r/k=",
+      "H2VAP9O00fb9V3mDlW9qNCWT7sNozvCXuEklESDcs8GwBmFfeAB/VABEyuO1j4/mluQcdgRw37XZsV90DyKfKiwWhZDJ4F80pda5VjJLI5j5g71OPlUwiLUaA6SqpuwIfzGhCThXbcHJ6Jb2UzNZfdb7kSWixdfSK3oHd4XCyy7e5dC8TypGeXKCttH8XHBB"
+    ]
+  }
+}

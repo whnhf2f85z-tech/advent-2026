@@ -1,0 +1,22 @@
+{
+  "type": "nonogram",
+  "title": "Hidden *Picture*",
+  "intro": "Somewhere in this grid there’s a picture. The numbers tell you where it is: fill in the right squares and it will appear.",
+  "payload": {
+    "name": "a Christmas tree",
+    "palette": {
+      "t": "#E3C98E",
+      "g": "#2F5A43",
+      "o": "#C9A55C",
+      "r": "#7A2232",
+      "b": "#6E4A2E"
+    },
+    "picture": "R2cFJZCkjqO/X3wdMsb20v5XdRU6z/6TrwYsRGvW5oumR2VMY5en39a/XXwSJta63v4cdRou3/OP5gQkXn+P64emRSxLd4eqttb0XXNPf5K+3vwcJkd30u+PrU0uWibL54ekRWoeYo+Ts529Ug=="
+  },
+  "hints": [
+    "Start with the biggest numbers. A 10 fills its whole line, and an 8 in a line of 10 always covers the 6 middle squares, wherever it starts.",
+    "Once a line has all its filled squares, mark the rest of it with ✕. Those crosses then help the lines going the other way."
+  ],
+  "doneTitle": "Oh Christmas tree, *oh Christmas tree.*",
+  "layout": "wide"
+}

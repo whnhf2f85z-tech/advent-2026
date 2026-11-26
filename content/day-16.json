@@ -1,0 +1,158 @@
+{
+  "type": "crossword",
+  "title": "Das Schokoladen-*Rätsel*",
+  "intro": "A Kreuzworträtsel, all in German, with a chocolate theme. Fill in every word from its clue.",
+  "card": {
+    "eyebrow": "Crossword · auf Deutsch",
+    "title": "Fill in every *word.*",
+    "how": [
+      "Tap a square (tap again to switch direction) or a clue, then type. Long-press for Ä, Ö and Ü.",
+      "Check my grid tells you how many letters are wrong, never which.",
+      "The full, right grid opens the door."
+    ]
+  },
+  "payload": {
+    "language": "de",
+    "shape": [
+      "#........#.###",
+      "#.########.#.#",
+      "#.###.#.......",
+      ".......###.#.#",
+      "#.###.#....#.#",
+      "#.###.######.#",
+      "#.#.#.#.......",
+      "#.#.#.#.####.#",
+      "..........##.#",
+      "###.#.#.####.#",
+      ".........###.#",
+      "###.#.#.######",
+      "......#.######",
+      "###.##....####"
+    ],
+    "clues": [
+      {
+        "number": 1,
+        "dir": "across",
+        "row": 0,
+        "col": 1,
+        "length": 8,
+        "clue": "Grauer Schleier auf falsch gelagerter Schokolade"
+      },
+      {
+        "number": 5,
+        "dir": "across",
+        "row": 2,
+        "col": 7,
+        "length": 7,
+        "clue": "Cremige Mischung aus Schokolade und Rahm"
+      },
+      {
+        "number": 6,
+        "dir": "across",
+        "row": 3,
+        "col": 0,
+        "length": 7,
+        "clue": "Älteste noch bestehende Schweizer Schokoladenmarke, heute in Broc"
+      },
+      {
+        "number": 7,
+        "dir": "across",
+        "row": 4,
+        "col": 7,
+        "length": 4,
+        "clue": "Volk, das Kakao schon vor den Azteken nutzte"
+      },
+      {
+        "number": 9,
+        "dir": "across",
+        "row": 6,
+        "col": 7,
+        "length": 7,
+        "clue": "Neuenburger Haus, aus dem 1901 eine lila Kuh hervorging"
+      },
+      {
+        "number": 10,
+        "dir": "across",
+        "row": 8,
+        "col": 0,
+        "length": 10,
+        "clue": "Stundenlanges Rühren und Belüften in der Längsreibmaschine – 1879 in Bern erfunden"
+      },
+      {
+        "number": 11,
+        "dir": "across",
+        "row": 10,
+        "col": 0,
+        "length": 9,
+        "clue": "Berner Dreieck: Familienname plus italienisches Wort für Nougat"
+      },
+      {
+        "number": 12,
+        "dir": "across",
+        "row": 12,
+        "col": 0,
+        "length": 6,
+        "clue": "Hitzeschritt, der das Aroma der Bohnen entfaltet"
+      },
+      {
+        "number": 13,
+        "dir": "across",
+        "row": 13,
+        "col": 6,
+        "length": 4,
+        "clue": "Geröstete, zerstossene Bohnenstücke, englisches Lehnwort"
+      },
+      {
+        "number": 1,
+        "dir": "down",
+        "row": 0,
+        "col": 1,
+        "length": 9,
+        "clue": "Robuste Massensorte, spanisch für „Fremder“"
+      },
+      {
+        "number": 2,
+        "dir": "down",
+        "row": 0,
+        "col": 10,
+        "length": 5,
+        "clue": "Zweitgrösstes Anbauland der Welt"
+      },
+      {
+        "number": 3,
+        "dir": "down",
+        "row": 1,
+        "col": 12,
+        "length": 10,
+        "clue": "Anregender Inhaltsstoff, dessen Name „Götterspeise“ anklingen lässt"
+      },
+      {
+        "number": 4,
+        "dir": "down",
+        "row": 2,
+        "col": 5,
+        "length": 11,
+        "clue": "Abkühlen und Wiedererwärmen, damit die Tafel glänzt und knackt"
+      },
+      {
+        "number": 8,
+        "dir": "down",
+        "row": 6,
+        "col": 3,
+        "length": 8,
+        "clue": "Bitteres, gewürztes Getränk der Azteken"
+      },
+      {
+        "number": 9,
+        "dir": "down",
+        "row": 6,
+        "col": 7,
+        "length": 8,
+        "clue": "Zürcher Confiseriefamilie, Partner von Lindt"
+      }
+    ],
+    "solution": "RxJvQ6SH69vdXggQK8rhlMpRdQU/wuGEozRqezrK+emzSnR0I7eP/e3KOgsQWqqe6MknCQI10YyD2F10B0vO6JbEVRp1VLLnk4+9TBwONcmDlqRYYwIlvf6FrTtnYTm66+fUJBlsQLfH8v27N2tkKLTimaVUHgAwv5L0wDEHb0itm5WwIXMKIC7SgYzJVoigN8f5hMlGcXZEr5PmyjYQYjbB5fivXnEUE03amorSSWgDOsTzn9K91W9Np5CMxVhkFzbR6J6lQXEcDi2lnerOWGYaJQ=="
+  },
+  "hints": [],
+  "layout": "xl"
+}

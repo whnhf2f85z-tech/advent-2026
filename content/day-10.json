@@ -1,0 +1,36 @@
+{
+  "type": "axis",
+  "title": "When Did It *Happen?*",
+  "intro": "A short history of paragliding. Drag each slider to a year, then fine-tune with − and +. Every date must be within 5 years of the real one.",
+  "card": {
+    "eyebrow": "Timeline sliders · seven events",
+    "title": "Every date within *5 years.*",
+    "how": [
+      "Drag each slider to a year, then fine-tune with − and +.",
+      "Check my dates tells you how many are close enough, not which.",
+      "Every date within 5 years of the real one opens the door."
+    ]
+  },
+  "payload": {
+    "range": [
+      1900,
+      2026
+    ],
+    "tolerance": 5,
+    "facts": [
+      "Three friends take off from a mountainside in Mieussy, France: the birth of paragliding.",
+      "The first Red Bull X-Alps: a race across the Alps, on foot and by paraglider.",
+      "Francis and Gertrude Rogallo invent the flexible “Rogallo wing”, ancestor of hang gliders and paragliders.",
+      "Swiss pilot Chrigel Maurer wins the Red Bull X-Alps for the first time. He’ll go on to win it again and again.",
+      "Gleb Kotelnikov invents the backpack parachute, the paraglider’s great-grandfather.",
+      "The first Paragliding World Championships take place in Kössen, Austria.",
+      "David Barish tests his “Sailwing” by running down ski slopes in the US, and calls it “slope soaring”."
+    ]
+  },
+  "hints": [],
+  "answer": {
+    "salt": "6812cfaf60c2ff77",
+    "years": "ai9NYdjokrb5HXJfJMi2w/MeNF88xemH6BJ/RzXVss7oCCEr"
+  },
+  "layout": "medium"
+}

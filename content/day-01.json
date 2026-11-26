@@ -1,0 +1,81 @@
+{
+  "type": "quiz",
+  "title": "All About *Puffins*",
+  "intro": "Five questions about everyone’s favourite seabird. Get all five right to open the first door.",
+  "card": {
+    "eyebrow": "Quiz · five questions",
+    "title": "Get all *five right.*",
+    "how": [
+      "Pick one answer for each question.",
+      "Press Check: it tells you whether all five are right, not which one isn’t.",
+      "All five right opens the door."
+    ]
+  },
+  "searchable": true,
+  "payload": {
+    "shuffle": true,
+    "feedback": "none",
+    "questions": [
+      {
+        "question": "How long can a puffin live in the wild?",
+        "options": [
+          "3–5 years",
+          "About 20 years, sometimes much longer",
+          "50–60 years",
+          "Over 100 years"
+        ]
+      },
+      {
+        "question": "Which country is home to the most Atlantic puffins?",
+        "options": [
+          "Norway",
+          "Scotland",
+          "Iceland",
+          "Canada"
+        ]
+      },
+      {
+        "question": "What do puffins mainly eat?",
+        "options": [
+          "Seaweed and algae",
+          "Small fish, like sand eels and herring",
+          "Insects caught in flight",
+          "Crabs and mussels"
+        ]
+      },
+      {
+        "question": "When can you see puffins on land?",
+        "options": [
+          "All year round",
+          "In winter only",
+          "Spring to summer, roughly April to August",
+          "Only on stormy days"
+        ]
+      },
+      {
+        "question": "What is a baby puffin called?",
+        "options": [
+          "A pufflet",
+          "A puffling",
+          "A puffkin",
+          "A chickpuff"
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "Think of the cold island famous for volcanoes and geysers.",
+    "Puffins are seabirds: they spend most of the year far out at sea and only come ashore to breed."
+  ],
+  "doneTitle": "Simply *puff-ect.*",
+  "answer": {
+    "salt": "af605455f61252a6",
+    "parts": [
+      "dc71619935c39782dcfe4e692013cb8fbefad001a94ea16ddb4cec78f6ff3d07",
+      "e711a8523300e5bf0d55c46bcc18869aab9ac61b7810c53f097760193e1f5452",
+      "5287705c8448e1566b2f1a176bdb48876b7f4912d51280db71d675e4bc17df4d",
+      "ff0bc25fa37034b822b2ef43e30ee629866ed3a04fec2d1602d7deff6dcc0f7d",
+      "2b6107d66e8932a5f59cf4230db67778a5541d2c04ca971826068267a782f4e9"
+    ]
+  }
+}

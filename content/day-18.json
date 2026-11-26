@@ -1,0 +1,27 @@
+{
+  "type": "ropes",
+  "title": "Two Ropes and a *Lighter*",
+  "intro": "A classic puzzle, but you get to play it. You have two ropes and a lighter. Each rope takes exactly one hour to burn, but it doesn’t burn evenly: half the rope doesn’t mean half an hour. Can you measure exactly 45 minutes?",
+  "card": {
+    "eyebrow": "Burning ropes · 45 minutes",
+    "title": "Hit the *window.*",
+    "how": [
+      "Tap any point on a rope to light it, ends included. Add as many spots as you like.",
+      "Start the clock: every spot lights at once, and you can keep tapping while it runs.",
+      "A rope burning out between 44:30 and 45:30 opens the door."
+    ]
+  },
+  "payload": {
+    "ropes": 2,
+    "minutesPerRope": 60,
+    "target": 45,
+    "tolerance": 0.5,
+    "secondsPerMinute": 2,
+    "win": "rope"
+  },
+  "hints": [
+    "You don’t have to light a rope at just one end.",
+    "A rope lit at both ends at once burns away in exactly 30 minutes, however unevenly it burns."
+  ],
+  "layout": "wide"
+}

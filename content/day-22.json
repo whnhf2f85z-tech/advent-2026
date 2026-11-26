@@ -1,0 +1,30 @@
+{
+  "type": "chess",
+  "title": "White to *Mate*",
+  "intro": "Two chess problems, played on the board. First a checkmate in one move, then one in two. Black will fight back.",
+  "payload": {
+    "stages": [
+      {
+        "title": "Mate in one",
+        "fen": "r4rk1/pp3pp1/2n2q2/7Q/8/3B4/PP3PPP/2R3K1 w - - 0 1",
+        "mateIn": 1,
+        "hints": [
+          "The bishop on d3 is already aiming at the black king’s side of the board.",
+          "The weak square is h7. Your bishop already covers it, so another piece can land there safely."
+        ]
+      },
+      {
+        "title": "Mate in two",
+        "fen": "1r5k/p5pp/7N/3Q4/8/8/1q3PPP/6K1 w - - 0 1",
+        "mateIn": 2,
+        "hints": [
+          "Sometimes the queen has to be given away. Look at the square g8.",
+          "Once the rook has taken on g8, the black king is walled in by its own pieces. One knight check is enough (a “smothered mate”)."
+        ]
+      }
+    ]
+  },
+  "hints": [],
+  "doneTitle": "Checkmate, *twice.*",
+  "layout": "wide"
+}

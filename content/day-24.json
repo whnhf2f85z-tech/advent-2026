@@ -1,0 +1,21 @@
+{
+  "type": "mastermind",
+  "title": "Crack the *Code*",
+  "intro": "Four coloured pegs, hidden in a row. Every try tells you a little more about them.",
+  "payload": {
+    "length": 4,
+    "repeats": true,
+    "maxTries": 8,
+    "extraTries": 3
+  },
+  "hints": [
+    "Start with pairs, like Burgundy, Burgundy, Gold, Gold: whatever pins come back are only about those two colours.",
+    "A try with no pins at all is good news: none of its colours are in the code, so you can forget them."
+  ],
+  "doneTitle": "Code *cracked.*",
+  "layout": "medium",
+  "answer": {
+    "salt": "7343db9268c2eb73",
+    "code": "UnkEMsunl76tCjwbbJ/7haRcLQB4nOw="
+  }
+}

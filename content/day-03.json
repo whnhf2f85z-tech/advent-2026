@@ -1,0 +1,53 @@
+{
+  "type": "ordering",
+  "title": "Christmas Through the *Ages*",
+  "intro": "Nine Christmas classics, one timeline. Put them in order, from the oldest to the most recent.",
+  "card": {
+    "eyebrow": "Timeline · nine events",
+    "title": "Oldest at the top, *newest below.*",
+    "how": [
+      "Drag each event into place by its handle, or move it with the arrows.",
+      "Check tells you how many are in the right place.",
+      "All nine in order opens the door."
+    ]
+  },
+  "searchable": true,
+  "payload": {
+    "prompt": "Drag them into order: oldest at the top, most recent at the bottom.",
+    "labels": {
+      "first": "Oldest",
+      "last": "Most recent"
+    },
+    "feedback": "count",
+    "items": [
+      "Coca-Cola’s red-suited Santa ads begin",
+      "The first commercial Christmas card is sent in London",
+      "“All I Want for Christmas Is You” is released",
+      "The first electric Christmas tree lights",
+      "“The Holiday” is released",
+      "Rudolph the Red-Nosed Reindeer is created",
+      "“Jingle Bells” is published",
+      "“Home Alone” hits cinemas",
+      "The first printed advent calendar, in Germany"
+    ]
+  },
+  "hints": [
+    "The card and the song are both from the 1800s, and so are the lights.",
+    "The last three are a film, a song and another film. The song came between the two films."
+  ],
+  "doneTitle": "History *buff.*",
+  "answer": {
+    "salt": "fabfc801d43b85ef",
+    "parts": [
+      "d25ef362bc12635b7d970e1ceb956b12485b547d6a627ac8b1571b1ca95cdc84",
+      "810aa30cad429a8617392c51cff28a67a01936d9eddc175c294b1a4b9add0c21",
+      "9aa803aff7c53995545ca7ee021d77997038d3ae8b270cbbb7717cb5a791a09d",
+      "715dbce05b26cbcb40615b58c82660c63817e8ff48365e37bd9af17711c2f600",
+      "0b8e38ce06957128efa7fce95e323686d3ed8306f92746daa22a35a64c105d08",
+      "845eb58daaaf28b48e6efe406444dafba4b35d9817a6b76718690f810f13e02a",
+      "e7982936d783c639dd269145d2d7c2e123b138c1abdf53c75bc12d746008bbcc",
+      "a4fd0d627ad8a821e9abfdafc58ca1953a19d3d4d01e8287c67b564e364eac7e",
+      "a16ac562b6c12eb3db791ec856b7e1329e1e4e9b2263ffdc918af58f880975cd"
+    ]
+  }
+}

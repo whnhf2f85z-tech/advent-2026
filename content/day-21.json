@@ -1,0 +1,75 @@
+{
+  "type": "traits",
+  "title": "Six *Clues*",
+  "intro": "Somewhere in the world is a country with a story to tell. Every guess you make gives you six clues about where to look next.",
+  "payload": {
+    "guessesPerCountry": 5,
+    "rounds": [
+      {
+        "hints": [
+          "It has a coast on the Black Sea.",
+          "The Cyrillic alphabet was created there, more than a thousand years ago."
+        ]
+      },
+      {
+        "hints": [
+          "It’s in Central America.",
+          "It was a heartland of the Maya civilisation: the ruins of Tikal are there."
+        ]
+      },
+      {
+        "hints": [
+          "It stretches across two continents.",
+          "It’s the largest country in the world by area."
+        ]
+      },
+      {
+        "hints": [
+          "It’s on the Arabian Peninsula.",
+          "It’s home to the tallest building in the world."
+        ]
+      },
+      {
+        "hints": [
+          "It’s a small landlocked country in East Africa.",
+          "It’s known as the “land of a thousand hills”."
+        ]
+      },
+      {
+        "hints": [
+          "It’s made up of more than 17,000 islands.",
+          "Its capital, Jakarta, is on the island of Java."
+        ]
+      },
+      {
+        "hints": [
+          "Its flag has a wheel in the middle.",
+          "In 2023 it overtook China as the most populous country in the world."
+        ]
+      },
+      {
+        "hints": [
+          "More than 80% of its mammals live nowhere else in the world.",
+          "Its capital was built from scratch, as a compromise between its two biggest cities."
+        ]
+      }
+    ],
+    "extraGuesses": 3
+  },
+  "hints": [],
+  "doneTitle": "Six for six, *found it.*",
+  "answer": {
+    "salt": "c28e14d1010c45e7",
+    "countries": [
+      "JlM=",
+      "I0A=",
+      "NkE=",
+      "JVE=",
+      "NkM=",
+      "LVA=",
+      "LVo=",
+      "JUE="
+    ]
+  },
+  "layout": "wide"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "sliding",
+  "title": "Piece by *Piece*",
+  "intro": "A memory got a little scrambled. Slide the tiles back into place to see it again.",
+  "card": {
+    "eyebrow": "Sliding photo · 3 × 3",
+    "title": "Put the *memory back.*",
+    "how": [
+      "Tap a tile next to the gap, or any tile in its row or column, to slide it.",
+      "Peek at the picture any time: it’s free.",
+      "The door opens when every tile is home."
+    ]
+  },
+  "payload": {
+    "image": "photo.jpg",
+    "size": 3
+  },
+  "hints": [
+    "Solve the top row first, then don’t touch it again.",
+    "Next, solve the left column. The last four tiles almost solve themselves."
+  ],
+  "doneTitle": "Picture *perfect.*"
+}

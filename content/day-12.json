@@ -1,0 +1,30 @@
+{
+  "type": "sudoku",
+  "title": "A Proper *Sudoku*",
+  "intro": "A classic, but not an easy one: somewhere along the way, the obvious moves run out. No guessing needed though, just sharp logic.",
+  "card": {
+    "eyebrow": "Sudoku · 9 × 9",
+    "title": "Every row, column and *box.*",
+    "how": [
+      "Tap a cell, then a number (or type it). Notes lets you pencil in candidates.",
+      "Every row, every column and every 3 × 3 box holds 1 to 9 once each. Two equal numbers in a line turn red.",
+      "Check my grid tells you how many are wrong, not which. The full, right grid opens the door."
+    ]
+  },
+  "payload": {
+    "grid": [
+      "93.....2.",
+      "4.1..2.9.",
+      "....3....",
+      "....5.6.1",
+      "..8...3..",
+      "2.6.7....",
+      "....6....",
+      ".9.3..1.8",
+      ".6.....49"
+    ],
+    "solution": "TWAUPNzmiqetXmIeOdnlhaladQ4hxeicr059EjfQ6Ym6W3sJJsD0gIO6Vn0GI8H4lqxDbg421faSuVJ2CS3Z/5qqQWISIt/s+5irR2EZMsLrj61UcRAny/0="
+  },
+  "hints": [],
+  "doneTitle": "Sudoku *sensei.*"
+}

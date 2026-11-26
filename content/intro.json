@@ -1,0 +1,55 @@
+{
+  "_comment": "Intro story shown the first time the calendar is opened. Edit freely. *words* in a title are set in italic. {hintCost} is replaced by the hint price from config.js. \"aside\" is an italic burgundy line after the text; \"facts\": true shows the chocolate numbers (from config.js). Photos live in img/story/.",
+  "pages": [
+    {
+      "title": "Ho ho… *hold on a second.*",
+      "photo": "s1-window.jpg",
+      "caption": "Zürich, a December evening",
+      "text": [
+        "Christmas is coming. The shops are playing Mariah Carey on a loop, the mulled wine is mulling, and somewhere up north an elf is having a small breakdown about logistics.",
+        "Which can only mean one thing: it’s advent calendar season."
+      ]
+    },
+    {
+      "title": "A top-secret *report*",
+      "photo": "s2-dossier.jpg",
+      "caption": "Classified · North Pole",
+      "text": [
+        "Word has reached the North Pole that you love two things above all else: games and chocolate (and me).",
+        "The elves held an emergency meeting. Combining the two was declared “far too powerful for one person”."
+      ],
+      "aside": "I did it anyway."
+    },
+    {
+      "title": "25 doors, *25 puzzles*",
+      "photo": "s3-cabinet.jpg",
+      "caption": "1 to 25 December",
+      "text": [
+        "Behind each door hides a game: quizzes, riddles, secret codes, and a few brain-twisters that may make you question our relationship.",
+        "Some are gentle. Some are mean. A few were designed specifically to make your commute go faster (or your stop go by unnoticed)."
+      ]
+    },
+    {
+      "title": "How the chocolate *works*",
+      "photo": "s4-pralines.jpg",
+      "caption": "The chocolate fund",
+      "text": [
+        "Solve a door on its own day and you earn real credit towards chocolate at Läderach. Harder puzzles are worth more.",
+        "Miss the day and the door stays open for fun, but its chocolate has sailed. Hints cost {hintCost} each. Wrong answers cost nothing, so guess shamelessly.",
+        "On the 25th, the grand finale reveals your total."
+      ],
+      "facts": true
+    },
+    {
+      "title": "One last *rule*",
+      "photo": "s5-bestie.jpg",
+      "caption": "Maître Bestie, keeping an eye on things",
+      "text": [
+        "No cheating. The elves are watching."
+      ],
+      "aside": "(So am I.)"
+    }
+  ],
+  "signature": "With love, Léa",
+  "startButton": "Let’s open some doors"
+}

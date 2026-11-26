@@ -1,0 +1,33 @@
+{
+  "type": "yakazu",
+  "title": "Numbers in a *Row*",
+  "intro": "A Sunday brain-teaser, halfway between a crossword and a sudoku. Every row and column segment has its own little rule.",
+  "card": {
+    "eyebrow": "Number logic · Yakazu",
+    "title": "Fill every *white cell.*",
+    "how": [
+      "Tap a cell, then a number. Notes lets you pencil in candidates; mistakes turn red.",
+      "In each run of white cells across or down, a run of 2 holds 1 and 2, a run of 3 holds 1, 2 and 3, and so on: each number once.",
+      "Fill the whole grid to open the door."
+    ]
+  },
+  "payload": {
+    "grid": [
+      "...#3....",
+      "..#.#...#",
+      "......3##",
+      "#...#....",
+      ".##1..##2",
+      "1...#...#",
+      "##...7...",
+      "#...#.#..",
+      "2....#.2."
+    ],
+    "solution": "TXUfJsrijLCmUHUYIcPxirxRbxopx/mSo1l1DjLQ85q9VXwFKND7jpeoR2wDKcDunLhPZxozy+CWvFR2ESjQ/4ikTXEbLNjn94y1RWIeMtbuhrtUeRApw+Q="
+  },
+  "hints": [
+    "Start with the runs of 2: they can only hold 1 and 2, and a given number decides the other one.",
+    "Look for a cell where a short run meets a long one: the short run limits what fits."
+  ],
+  "doneTitle": "Sudoku who? *Yakazu master.*"
+}
