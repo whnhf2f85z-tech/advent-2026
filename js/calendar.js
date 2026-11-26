@@ -98,7 +98,7 @@ export function renderCalendar(app, ctx) {
     return el('button', {
       type: 'button', class: `cab__cell ${cls}`, 'aria-label': `Door ${d}: ${spoken}`,
       onclick: () => {
-        if (status === 'locked' && !ctx.preview) toast(lockedMessage(d));
+        if (status === 'locked' && !ctx.unlocked?.()) toast(lockedMessage(d));
         else ctx.go(`#/day/${d}`);
       },
     }, ...body);

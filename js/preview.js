@@ -1,5 +1,5 @@
-// Preview mode: ?preview=<secret>. Unlocks all doors, uses a separate storage namespace,
-// shows a PREVIEW badge and a debug panel with a date/time simulator.
+// Preview mode: ?preview=<secret>. Uses a separate storage namespace, shows a PREVIEW badge and a debug panel with
+// a date/time simulator. Doors follow the simulated date like the real calendar, or all open (a switch in the panel).
 
 import { CONFIG } from '../config.js';
 import * as clock from './clock.js';
@@ -10,6 +10,10 @@ import { el, pad2 } from './ui.js';
 
 const SIM_KEY = `${CONFIG.previewStorageNamespace}:sim`;
 const PANEL_KEY = `${CONFIG.previewStorageNamespace}:panel-open`;
+const OPEN_KEY = `${CONFIG.previewStorageNamespace}:open-all`;
+
+/** Preview: are all doors open (true) or do they follow the simulated date (false, the default)? */
+export const previewOpensAll = () => store.rawGet(OPEN_KEY) === true;
 
 export function isPreviewRequest() {
   try {
@@ -92,6 +96,10 @@ export function mountPreview(ctx) {
     el('div', { class: 'debug__row' },
       PRESETS.map(([label, at]) => el('button', { onclick: () => setTime(at()) }, label)),
       el('button', { onclick: () => setTime(null) }, 'Real time')),
+    el('div', { class: 'debug__row debug__doors', role: 'radiogroup', 'aria-label': 'Doors' },
+      ...[[false, 'Doors follow the date'], [true, 'Open all doors']].map(([value, label]) => el('label', {},
+        el('input', { type: 'radio', name: 'preview-doors', checked: previewOpensAll() === value || null,
+          onchange: () => { store.rawSet(OPEN_KEY, value); ctx.render(); } }), ` ${label}`))),
     el('div', { class: 'debug__row' },
       daySelect,
       el('button', { onclick: () => ctx.go(`#/day/${daySelect.value}`) }, 'Open day')),

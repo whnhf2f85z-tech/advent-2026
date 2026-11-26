@@ -1,7 +1,7 @@
 import { CONFIG } from '../config.js';
 import * as clock from './clock.js';
 import * as store from './storage.js';
-import { isPreviewRequest, mountPlayground, mountPreview } from './preview.js';
+import { isPreviewRequest, mountPlayground, mountPreview, previewOpensAll } from './preview.js';
 import { renderCalendar, lockedMessage } from './calendar.js';
 import { renderCountdown } from './countdown.js';
 import { showPuzzle } from './puzzle-view.js';
@@ -19,7 +19,9 @@ const preview = isPreviewRequest();
 const playground = !preview && !!CONFIG.playground;
 store.initStorage(preview ? CONFIG.previewStorageNamespace
   : playground ? CONFIG.playgroundStorageNamespace : CONFIG.storageNamespace);
-const unlocked = preview || playground;
+// Every door open: always in the playground; in preview only when "Open all doors" is chosen in the panel
+// (otherwise doors follow the simulated date, exactly like the real calendar).
+const unlocked = () => playground || (preview && previewOpensAll());
 
 const app = document.getElementById('app');
 let view = null;
@@ -28,6 +30,7 @@ let panel = null;
 
 const ctx = {
   preview,
+  unlocked,
   playground,
   now: clock.now,
   // In the playground the calendar counts as finished; doors and puzzles use their own day instead.
@@ -71,7 +74,7 @@ function route() {
 function refreshHeader() {
   const today = ctx.today();
   const days = store.allDays();
-  const hide = !unlocked && today < CONFIG.firstDay;
+  const hide = !unlocked() && today < CONFIG.firstDay;
   document.getElementById('stats').hidden = hide;
   document.getElementById('total').textContent = formatChf(totalCredit(days));
   const n = streak(days, today);
@@ -99,10 +102,10 @@ function render() {
         if (location.hash === '#/intro') ctx.go('#/'); else render();
       },
     });
-  } else if (!unlocked && today < CONFIG.firstDay) {
+  } else if (!unlocked() && today < CONFIG.firstDay) {
     view = renderCountdown(app, ctx);
   } else if (r.name === 'day' && r.day >= CONFIG.firstDay && r.day <= CONFIG.lastDay) {
-    if (!unlocked && r.day > today) {
+    if (!unlocked() && r.day > today) {
       toast(lockedMessage(r.day));
       ctx.go('#/');
       return;

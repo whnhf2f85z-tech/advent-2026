@@ -3129,3 +3129,6 @@ html.has-story, html.has-story body { overflow: hidden; }
 .cal__installbtn:hover { background: #24412F; }
 .cal__installbtn:focus-visible { outline: 2px solid #B8924A; outline-offset: 3px; }
 @media (max-width: 640px) { .cal__installbtn { width: 100%; justify-content: center; } }
+.debug__doors { gap: 4px 14px; }
+.debug__doors label { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
+.debug__doors input { margin: 0; }
