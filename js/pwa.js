@@ -20,6 +20,10 @@ export async function install() {
 }
 
 export function setupPwa() {
+  // Ask the phone to keep the saved progress: storage marked "persistent" isn't cleared automatically when space
+  // runs low or by cleanup tools (only if he clears the site's data himself). Chrome usually grants it to
+  // installed apps; asking again on later visits is harmless and silent.
+  navigator.storage?.persist?.().catch(() => {});
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();          // show our own button instead of Chrome's mini bar
     installPrompt = event;
