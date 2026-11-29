@@ -100,15 +100,16 @@ export function render(container, puzzle, api) {
 
   if (solution) api.setExtraHint?.([{
     label: 'Show my mistakes',
-    // Offered once any number is filled in, mistakes or not, so the button itself never gives a mistake away.
-      available: () => !grid.isDone() && grid.values().some((row, r) => row.some((v, c) => v && rows[r][c] === '.')),
+    // Always offered until the grid is solved, mistakes or not, so the button itself never gives a mistake away.
+    available: () => !grid.isDone(),
     run: () => {
       const wrong = wrongCells();
+      const filled = grid.values().some((row, r) => row.some((v, c) => v && rows[r][c] === '.'));
       hintTarget = null;
       legend.hidden = true;
       grid.setMarks({ wrong });
       hintNote.textContent = wrong.length ? `${wrong.length} number${wrong.length === 1 ? ' is' : 's are'} wrong (red stripes).`
-        : 'No mistakes so far: every number you’ve filled in is right.';
+        : filled ? 'No mistakes: every number you’ve filled in is right.' : 'No mistakes: you haven’t filled anything in yet.';
     },
   }]);
 
