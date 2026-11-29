@@ -516,12 +516,12 @@ export function render(container, puzzle, api) {
     let left = seconds;
     const count = el('span', { class: 'hw__count' }, left);
     const ready = el('button', { type: 'button', class: 'btn btn--outline' }, 'I’m ready');
-    reveal.replaceChildren(
+    reveal.replaceChildren(...[
       el('p', { class: 'hw__eyebrow' }, 'Remember this'),
       el('p', { class: `hw__text hw__text--${lang()}`, lang: lang(), style: (BANKS[lang()] ?? {}).show ? `font-family:${BANKS[lang()].show}` : null }, secret().text),
       secret().reading ? el('p', { class: 'hw__reading' }, secret().reading) : null,
       el('p', { class: 'hw__timer' }, 'Hidden in ', count, ' s'),
-      ready);
+      ready].filter(Boolean));   // a step without a reading would otherwise print "null"
     const finish = () => { clearInterval(timer); s.phase = 'write'; save(); after?.(); draw(); };
     ready.addEventListener('click', finish);
     timer = setInterval(() => {
