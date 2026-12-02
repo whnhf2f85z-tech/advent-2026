@@ -7,6 +7,7 @@
     "title": "Find every *pair.*",
     "how": [
       "Turn two cards. A pair stays face up.",
+      "After a wrong pair, those two cards swap places with two others. Follow them with your eyes!",
       "After 20 tries every card is shuffled again, found pairs too.",
       "All ten pairs open the door."
     ]
@@ -25,6 +26,7 @@
       "photo-10.jpg"
     ],
     "reshuffleAfter": 20,
+    "swapOnMiss": true,
     "alt": [
       "Pasta night with friends",
       "On the Li river",
