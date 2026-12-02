@@ -7,7 +7,7 @@
     "title": "Find every *pair.*",
     "how": [
       "Turn two cards. A pair stays face up.",
-      "After a wrong pair, those two cards swap places with two others. Follow them with your eyes!",
+      "After a wrong pair, those two cards swap places. Follow them with your eyes!",
       "After 20 tries every card is shuffled again, found pairs too.",
       "All ten pairs open the door."
     ]
