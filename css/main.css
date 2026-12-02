@@ -2492,6 +2492,7 @@ input, select { min-height: 44px; }
 .fin-voucher__rule { display: block; width: 120px; height: 1px; margin: 18px auto; background: #C9A04E; }
 .fin-voucher__love { margin: 0; font-family: var(--serif); font-style: italic; font-size: 26px; color: #7A2232; }
 .fin-voucher__date { margin: 6px 0 0; font-size: 11px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: #6B5E48; }
+.fin-voucher__wage { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: 16px; color: #6B5E48; }
 .fin-actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
 .fin-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 1px solid #D6C6A4; border-radius: 999px;
   background: transparent; color: #1E2B24; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; }

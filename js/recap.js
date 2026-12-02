@@ -4,7 +4,7 @@
 
 import { CONFIG } from '../config.js';
 import * as store from './storage.js';
-import { dayStatus, hintSpend, totalCredit } from './progress.js';
+import { dayStatus, hintSpend, hourlyWage, totalCredit, totalTime } from './progress.js';
 import { formatChf } from './credit.js';
 import { el, pad2, plainTitle, weekdayName } from './ui.js';
 
@@ -17,6 +17,18 @@ const svg = (inner, cls, viewBox = '0 0 24 24') => {
   return s;
 };
 const amount = (rp) => formatChf(rp).replace(/^CHF\s*/, '');
+/** 22_320_000 → "6 h 12 min", 2_700_000 → "45 min". */
+const hoursMinutes = (ms) => {
+  const min = Math.max(1, Math.round(ms / 60_000));
+  const h = Math.floor(min / 60), m = min % 60;
+  return h ? `${h} h${m ? ` ${pad2(m)} min` : ''}` : `${m} min`;
+};
+/** "6 h 12 min of puzzling · CHF 7.10 an hour": time played on each door's own day, the credit divided by it. */
+const wageLine = (total) => {
+  const time = totalTime(store.allDays());
+  const wage = hourlyWage(total, time);
+  return wage == null ? null : `${hoursMinutes(time)} of puzzling · ${formatChf(wage)} an hour`;
+};
 
 export function renderRecap(app, ctx) {
   const today = ctx.today();
@@ -28,6 +40,7 @@ export function renderRecap(app, ctx) {
     days.push({ day: d, rec, status, title: `Door ${d}` });
   }
   const total = totalCredit(store.allDays());
+  const wage = wageLine(total);
   const earned = days.filter((x) => x.status === 'solved-credit');
   const fun = days.filter((x) => x.status === 'solved-fun');
   const missed = days.filter((x) => x.status === 'missed' || x.status === 'open');
@@ -94,7 +107,7 @@ export function renderRecap(app, ctx) {
   // ── Voucher ──
   const dateText = `25 December ${CONFIG.year}`;
   const corner = (cls) => svg('<path d="M2 30V8a6 6 0 0 1 6-6h22"/><path d="M8 30V14a6 6 0 0 1 6-6h16"/><circle cx="8" cy="8" r="2.2"/>', `fin-voucher__corner ${cls}`, '0 0 32 32');
-  const voucher = el('div', { class: 'fin-voucher', role: 'img', 'aria-label': `Chocolate voucher: good for ${formatChf(total)} of chocolate at Läderach, with love, Léa, ${dateText}` },
+  const voucher = el('div', { class: 'fin-voucher', role: 'img', 'aria-label': `Chocolate voucher: good for ${formatChf(total)} of chocolate at Läderach, with love, Léa, ${dateText}${wage ? `. ${wage}` : ''}` },
     el('div', { class: 'fin-voucher__frame' },
       corner('is-tl'), corner('is-tr'), corner('is-bl'), corner('is-br'),
       svg(`<path d="${STAR}" fill="#C9A04E"/>`, 'fin-voucher__star'),
@@ -104,8 +117,9 @@ export function renderRecap(app, ctx) {
       el('p', { class: 'fin-voucher__where' }, 'of chocolate at Läderach'),
       el('span', { class: 'fin-voucher__rule', 'aria-hidden': 'true' }),
       el('p', { class: 'fin-voucher__love' }, 'with love, Léa'),
-      el('p', { class: 'fin-voucher__date' }, dateText)));
-  const saveBtn = el('button', { type: 'button', class: 'fin-btn fin-btn--save', onclick: () => saveVoucher(total, dateText, saveBtn) },
+      el('p', { class: 'fin-voucher__date' }, dateText),
+      wage ? el('p', { class: 'fin-voucher__wage' }, wage) : null));
+  const saveBtn = el('button', { type: 'button', class: 'fin-btn fin-btn--save', onclick: () => saveVoucher(total, dateText, wage, saveBtn) },
     svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 'fin-btn__ic'), 'Save voucher');
 
   app.append(el('section', { class: 'fin' },
@@ -144,7 +158,7 @@ async function liningSerif() {
 }
 
 /** Draws the voucher alone on a canvas at 2× and downloads it as a PNG. */
-async function saveVoucher(total, dateText, btn) {
+async function saveVoucher(total, dateText, wage, btn) {
   const label = btn.lastChild.textContent;
   btn.lastChild.textContent = 'Saving…';
   try {
@@ -187,6 +201,7 @@ async function saveVoucher(total, dateText, btn) {
     g.strokeStyle = '#C9A04E'; g.lineWidth = 1; g.beginPath(); g.moveTo(Wd / 2 - 60, 296); g.lineTo(Wd / 2 + 60, 296); g.stroke();
     text('with love, Léa', 338, 'italic 400 28px "Cormorant Garamond", Georgia, serif', '#7A2232');
     text(dateText.toUpperCase(), 370, '500 12px Jost, sans-serif', '#6B5E48', 3);
+    if (wage) text(wage, 396, 'italic 400 17px "Cormorant Garamond", Georgia, serif', '#6B5E48');
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const url = URL.createObjectURL(blob);
     const a = el('a', { href: url, download: `chocolate-voucher-${CONFIG.year}.png` });
