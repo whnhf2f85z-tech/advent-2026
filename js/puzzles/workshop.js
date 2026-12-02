@@ -59,8 +59,8 @@ const OBJECTS = {
     cork: { name: 'Cork board', rect: [895, 122, 270, 220] },
   },
   safe: {
-    safe: { name: 'Bestie’s safe', rect: [455, 210, 295, 370] },
-    note: { name: 'Bestie’s note', rect: [885, 180, 85, 120] },
+    safe: { name: 'Pancake’s safe', rect: [455, 210, 295, 370] },
+    note: { name: 'Pancake’s note', rect: [885, 180, 85, 120] },
   },
 };
 // Things with hints: the name in the hint card, its dot colour, and when it counts as solved.
@@ -185,16 +185,16 @@ export function render(container, puzzle, api) {
     el('h3', { class: 'cd-panel__title' }, 'How it works'),
     el('ol', { class: 'tx-steps' }, ...howSteps.map(([t], k) => el('li', {}, el('span', { class: `tx-step${k === 2 ? ' tx-step--gold' : ''}`, 'aria-hidden': 'true' }, String(k + 1)), el('span', {}, t)))));
   const nudge = el('section', { class: 'cd-panel ws-nudge', 'aria-label': 'Need a nudge?' });
-  // "Your host tonight" (Door25-Maitre-Bestie-spec): Maître Bestie and his note open the game, above the room.
+  // "Your host tonight" (Door25-Maitre-Pancake-spec): Maître Pancake and his note open the game, above the room.
   const host = p.host ?? {};
-  const signed = el('p', { class: 'ws-host__sign' }, '— B.');
+  const signed = el('p', { class: 'ws-host__sign' }, '— P.');
   const hostImg = host.image ? el('img', { class: 'ws-host__img', src: host.image.startsWith('img/') ? host.image : api.asset(host.image), alt: host.alt ?? '', loading: 'lazy', decoding: 'async' }) : null;
   const hostCard = el('section', { class: `ws-host${hostImg ? '' : ' is-nophoto'}`, 'aria-label': 'Your host tonight' },
     hostImg ? el('div', { class: 'ws-host__photo' }, hostImg,
-      el('div', { class: 'ws-host__over' }, el('span', { class: 'ws-host__eyebrow' }, 'Your host tonight'), el('span', { class: 'ws-host__name' }, host.name ?? 'Maître Bestie'))) : null,
+      el('div', { class: 'ws-host__over' }, el('span', { class: 'ws-host__eyebrow' }, 'Your host tonight'), el('span', { class: 'ws-host__name' }, host.name ?? 'Maître Pancake'))) : null,
     el('div', { class: 'ws-host__text' },
       el('span', { class: 'ws-host__eyebrow' }, 'Your host tonight'),
-      el('h3', { class: 'ws-host__name' }, host.name ?? 'Maître Bestie'),
+      el('h3', { class: 'ws-host__name' }, host.name ?? 'Maître Pancake'),
       el('p', { class: 'ws-host__line' }, host.line ?? 'Master chocolatier · Zürich · very good boy'),
       el('div', { class: 'ws-host__note' }, el('p', {}, p.note ?? ''), signed)));
   hostImg?.addEventListener('error', () => { hostCard.classList.add('is-nophoto'); hostImg.closest('.ws-host__photo')?.remove(); });
@@ -295,7 +295,7 @@ export function render(container, puzzle, api) {
   function drawNotebook() {
     const n = DIALS.filter((c) => s.found[c]).length;
     const clues = [];
-    if (s.clues.includes('note')) clues.push(['Bestie’s note', p.noteClue ?? 'One digit in each colour, around the workshop.']);
+    if (s.clues.includes('note')) clues.push(['Pancake’s note', p.noteClue ?? 'One digit in each colour, around the workshop.']);
     if (s.clues.includes('recipe')) clues.push(['Recipe book, in the margin', p.recipe?.margin ?? 'Drawer: the three spices, lightest first.']);
     notebook.replaceChildren(
       el('div', { class: 'ws-panelhead' }, el('span', { class: 'ws-label' }, 'Notebook'), el('span', { class: 'ws-count' }, `${n} of 4 digits`)),
@@ -352,7 +352,7 @@ export function render(container, puzzle, api) {
   function objectLabel(wall, id, o) {
     if (id === 'drawer') return s.drawerOpen ? 'Drawer, open' : 'Drawer, locked';
     if (id === 'praline') return s.boxOpen ? 'Praline box, open' : 'Praline box, locked';
-    if (id === 'safe') return s.vault ? 'Bestie’s safe, open' : 'Bestie’s safe, locked';
+    if (id === 'safe') return s.vault ? 'Pancake’s safe, open' : 'Pancake’s safe, locked';
     return o.name;
   }
 
@@ -591,8 +591,8 @@ export function render(container, puzzle, api) {
 
   function noteCard() {
     return shell({
-      eyebrow: 'Pinned to the vault', title: ['A note from ', el('em', {}, 'Maître Bestie.')], small: true,
-      body: el('div', { class: 'ws-paper' }, el('p', { class: 'ws-paper__text' }, p.note ?? ''), el('p', { class: 'ws-paper__sign' }, '— B.')),
+      eyebrow: 'Pinned to the vault', title: ['A note from ', el('em', {}, 'Maître Pancake.')], small: true,
+      body: el('div', { class: 'ws-paper' }, el('p', { class: 'ws-paper__text' }, p.note ?? ''), el('p', { class: 'ws-paper__sign' }, '— P.')),
       controls: el('button', { type: 'button', class: 'ws-btn ws-btn--primary', onclick: () => closeCard() }, 'Start looking'),
     });
   }
@@ -825,12 +825,12 @@ export function render(container, puzzle, api) {
         el('button', { type: 'button', class: 'ws-dial__btn', 'aria-label': `${COLOURS[c].name} dial down`, tabindex: '-1', onclick: () => set(s.dials[i] - 1), disabled: opening }, icon(ICONS.down)));
     };
     const door = el('div', { class: `ws-door${opening ? ' is-opening' : ''}` },
-      el('div', { class: 'ws-door__plate' }, 'M. BESTIE · ZÜRICH'),
+      el('div', { class: 'ws-door__plate' }, 'M. PANCAKE · ZÜRICH'),
       el('div', { class: 'ws-door__band' }, ...DIALS.map(dial)),
       el('div', { class: 'ws-door__bolts', 'aria-hidden': 'true' }, ...Array(4).fill(0).map(() => el('i', {}))));
     const handleBtn = el('button', { type: 'button', class: 'ws-handle', onclick: () => handle(), disabled: opening }, icon(ICONS.handle, 'ws-ic ws-handle__ic'), 'Turn the handle');
     return shell({
-      dark: true, eyebrow: 'Bestie’s safe · four dials', title: ['Set the ', el('em', {}, 'code.')], hintKey: 'vault',
+      dark: true, eyebrow: 'Pancake’s safe · four dials', title: ['Set the ', el('em', {}, 'code.')], hintKey: 'vault',
       body: el('div', { class: 'ws-vault' }, door,
         el('p', { class: 'ws-vault__caption' }, 'Green · Cream · Gold · Burgundy'),
         handleBtn,

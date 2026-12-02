@@ -1,7 +1,7 @@
 {
   "type": "workshop",
   "title": "The Chocolatier’s *Workshop*",
-  "intro": "Christmas Eve. The Christmas order is locked in Maître Bestie’s safe, and the code is hidden around the workshop.",
+  "intro": "Christmas Eve. The Christmas order is locked in Maître Pancake’s safe, and the code is hidden around the workshop.",
   "hero": "wall-safe.jpg",
   "difficultyNote": "about 30–40 min",
   "rules": {
@@ -18,7 +18,7 @@
       "safeOpen": "wall-safe-open.jpg"
     },
     "photo": "photo.jpg",
-    "message": "Maître Bestie wanted me to tell you that he is very proud of you. Twenty-five doors, a few hundred clues, and one very suspicious poodle. Go and spend your well-deserved fund. And save me one praline (or more). Here’s to many more Decembers.",
+    "message": "Maître Pancake wanted me to tell you that he is very proud of you. Twenty-five doors, a few hundred clues, and one very suspicious poodle. Go and spend your well-deserved fund. And save me one praline (or more). Here’s to many more Decembers.",
     "messagePhoto": null,
     "note": "Gone home for Christmas. The code is where it always is… one digit in each colour, around the workshop. Don’t eat the pralines.",
     "noteClue": "One digit in each colour, around the workshop.",
@@ -125,9 +125,9 @@
     },
     "host": {
       "image": "img/cal/bestie.jpg",
-      "name": "Maître Bestie",
+      "name": "Maître Pancake",
       "line": "Master chocolatier · Zürich · very good boy",
-      "alt": "Maître Bestie, a curly apricot poodle in a white chef’s jacket and toque, at his marble counter"
+      "alt": "Maître Pancake, a curly apricot poodle in a white chef’s jacket and toque, at his marble counter"
     }
   },
   "hints": [],

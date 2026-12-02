@@ -163,7 +163,7 @@ function welcomeBack() {
   showAwayDialog(pool[i], buttons[Math.floor(Math.random() * buttons.length)], away);
 }
 
-// Maître Bestie, six moods; the next one each time (never the same twice in a row).
+// Maître Pancake, six moods; the next one each time (never the same twice in a row).
 const WATCH = [
   { file: 'w1-magnifier.jpg', mood: 'Inspection', focus: '50% 40%' },
   { file: 'w2-sideeye.jpg', mood: 'Suspicion', focus: '45% 35%' },
@@ -203,7 +203,7 @@ function showAwayDialog(line, buttonText, awayMs) {
   const button = el('button', { type: 'button', class: 'away__btn', onclick: () => dialog.close() }, buttonText);
   const dialog = el('dialog', { class: 'away', role: 'alertdialog', 'aria-labelledby': 'away-line', 'aria-describedby': 'away-fact' },
     el('div', { class: 'away__photo' },
-      el('img', { src: `img/watch/${w.file}`, alt: `Maître Bestie, ${w.mood.toLowerCase()}`, style: `object-position:${w.focus}` }),
+      el('img', { src: `img/watch/${w.file}`, alt: `Maître Pancake, ${w.mood.toLowerCase()}`, style: `object-position:${w.focus}` }),
       el('span', { class: 'away__mood' }, el('i', { 'aria-hidden': 'true' }), w.mood)),
     el('div', { class: 'away__body' },
       el('p', { class: 'away__eyebrow' }, 'While you were away'),
@@ -211,7 +211,7 @@ function showAwayDialog(line, buttonText, awayMs) {
       el('span', { class: 'away__rule', 'aria-hidden': 'true' }),
       el('p', { id: 'away-fact', class: 'away__fact' }, `Away for ${awayFor(awayMs)} · the timer paused`),
       button,
-      el('p', { class: 'away__sign' }, '— B.')));
+      el('p', { class: 'away__sign' }, '— P.')));
   dialog.addEventListener('cancel', (e) => e.preventDefault());   // Esc does nothing: only the button closes it
   dialog.addEventListener('close', () => dialog.remove());
   document.body.append(dialog);
