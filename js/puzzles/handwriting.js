@@ -145,8 +145,14 @@ export function render(container, puzzle, api) {
   const lang = () => steps[s.step]?.language ?? 'latin';
   const unit = () => (BANKS[lang()] ?? BANKS.latin).unit;
   function ensureCells() {
-    if (!Array.isArray(s.cells) || s.cells.length !== chars().length) { s.cells = chars().map(() => []); s.cur = 0; }
+    if (!Array.isArray(s.cells) || s.cells.length !== chars().length) { s.cells = chars().map(() => []); s.cur = 0; s.picked = {}; }
   }
+  // Alphabet hint (a step with "alphabetHint": true): once paid, the printed alphabet shows under the pad and a tap
+  // puts that letter in the highlighted box instead of a drawing. s.picked = { boxIndex: letter }.
+  const picked = (i) => s.picked?.[i] ?? null;
+  const filled = (i) => !!(s.cells?.[i]?.length || picked(i));
+  const unpick = (i) => { if (s.picked) delete s.picked[i]; };
+  const alphabetOn = () => !!s.alphabet && s.alphabet === s.step + 1;
 
   // ---- DOM ----
   const stepLine = el('p', { class: 'hw__step' });
@@ -162,10 +168,16 @@ export function render(container, puzzle, api) {
   const checkBtn = el('button', { type: 'button', class: 'btn btn--primary btn--block' }, 'Check my writing');
   const againBtn = el('button', { type: 'button', class: 'btn btn--outline hw__again' });
   const mainBtn = el('button', { type: 'button', class: 'btn btn--primary btn--block' });
+  const alphaKeys = el('div', { class: 'hw__alphakeys', role: 'group', 'aria-label': 'Russian alphabet' },
+    ...[...'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'].map((ch) => el('button', { type: 'button', class: 'hw__alphakey', lang: 'ru', onclick: () => pickLetter(ch) }, ch)));
+  const alphaArea = el('div', { class: 'hw__alpha', hidden: true },
+    el('p', { class: 'hw__alphahelp' }, 'Tap a letter to put it in the highlighted box.'),
+    alphaKeys);
   const writeArea = el('div', { class: 'hw__write' },
     previews,
     padWrap,
     el('div', { class: 'hw__tools' }, prevBtn, undoBtn, clearBtn, nextBtn),
+    alphaArea,
     checkBtn,
     el('div', { class: 'hw__againrow' }, againBtn));
   // Keyboard mode: a text box for the phone's Chinese keyboard.
@@ -203,6 +215,12 @@ export function render(container, puzzle, api) {
   const listenOptions = el('div', { class: 'hw__listenopts' });
   const listenHelp = el('p', { class: 'hw__listenhelp' }, 'Tap 🔊 to hear each option (another voice), as often as you like. Then tap the one you heard.');
   const listenArea = el('div', { class: 'hw__listen' }, listenStatus, listenHelp, listenOptions);
+  api.setExtraHint?.({
+    anytime: true,
+    label: 'See the Russian alphabet (in print) and pick the letters',
+    available: () => s.phase === 'write' && !!steps[s.step]?.alphabetHint && !alphabetOn(),
+    run: () => { s.alphabet = s.step + 1; save(); draw(); alphaArea.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); },
+  });
   container.append(el('div', { class: 'hw' }, stepLine, stage, reveal, writeArea, typeArea, candArea, listenArea, mainBtn, feedback.node));
   const isListen = () => steps[s.step]?.input === 'listen';
   let heard = null;          // the option played this time (never saved: a reload means a new clip)
@@ -451,6 +469,23 @@ export function render(container, puzzle, api) {
     ctx.stroke();
     ctx.setLineDash([]);
     if (s.cells?.[s.cur]) drawStrokes(ctx, s.cells[s.cur], n, n * 0.045);
+    if (picked(s.cur)) drawPicked(ctx, picked(s.cur), n);
+  }
+  function drawPicked(g, ch, n) {
+    g.save();
+    g.fillStyle = '#1F3329';
+    g.font = `500 ${Math.round(n * 0.55)}px Arial, Roboto, sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(ch, n / 2, n / 2);
+    g.restore();
+  }
+  function pickLetter(ch) {
+    if (s.phase !== 'write' || !alphabetOn()) return;
+    s.cells[s.cur] = [];
+    s.picked = { ...(s.picked ?? {}), [s.cur]: ch };
+    marks[s.cur] = undefined;
+    if (s.cur < s.cells.length - 1) s.cur++;
+    save(); drawPad(); drawPreviews(); updateButtons();
   }
   const pt = (e) => {
     const r = pad.getBoundingClientRect();
@@ -461,6 +496,7 @@ export function render(container, puzzle, api) {
     e.preventDefault();
     pad.setPointerCapture(e.pointerId);
     drawing = [pt(e)];
+    unpick(s.cur);
     s.cells[s.cur].push(drawing);
     marks[s.cur] = undefined;
     drawPad();
@@ -489,23 +525,24 @@ export function render(container, puzzle, api) {
     previews.replaceChildren(...groups.map((g) => el('div', { class: 'hw__word' }, g.map((i) => {
       const c = el('canvas', { width: 80, height: 80 });
       drawStrokes(c.getContext('2d'), s.cells[i], 80, 4.5);
+      if (picked(i)) drawPicked(c.getContext('2d'), picked(i), 80);
       return el('button', {
         type: 'button', class: `hw__cell${i === s.cur ? ' is-current' : ''}${marks[i] === true ? ' is-ok' : marks[i] === false ? ' is-bad' : ''}`,
-        'aria-label': `${unit()} ${i + 1}${s.cells[i].length ? '' : ', empty'}`, onclick: () => { s.cur = i; save(); drawPad(); drawPreviews(); updateButtons(); },
+        'aria-label': `${unit()} ${i + 1}${filled(i) ? '' : ', empty'}`, onclick: () => { s.cur = i; save(); drawPad(); drawPreviews(); updateButtons(); },
       }, c);
     }))));
   }
   function updateButtons() {
-    undoBtn.disabled = !s.cells[s.cur]?.length;
-    clearBtn.disabled = !s.cells[s.cur]?.length;
+    undoBtn.disabled = !filled(s.cur);
+    clearBtn.disabled = !filled(s.cur);
     prevBtn.disabled = s.cur === 0;
     nextBtn.disabled = s.cur >= s.cells.length - 1;
-    checkBtn.disabled = !s.cells.every((c) => c.length);
+    checkBtn.disabled = !s.cells.every((c, i) => filled(i));
     const paid = api.hintIsPaid?.() ?? false;
     againBtn.textContent = `Show it again (${againFor} s) · ${paid ? `−${formatChf(againCost)}` : 'free'}`;
   }
-  undoBtn.addEventListener('click', () => { s.cells[s.cur].pop(); marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
-  clearBtn.addEventListener('click', () => { s.cells[s.cur] = []; marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
+  undoBtn.addEventListener('click', () => { if (picked(s.cur)) unpick(s.cur); else s.cells[s.cur].pop(); marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
+  clearBtn.addEventListener('click', () => { s.cells[s.cur] = []; unpick(s.cur); marks[s.cur] = undefined; save(); drawPad(); drawPreviews(); updateButtons(); });
   prevBtn.addEventListener('click', () => { if (s.cur > 0) { s.cur--; save(); drawPad(); drawPreviews(); updateButtons(); } });
   nextBtn.addEventListener('click', () => { if (s.cur < s.cells.length - 1) { s.cur++; save(); drawPad(); drawPreviews(); updateButtons(); } });
 
@@ -554,24 +591,63 @@ export function render(container, puzzle, api) {
     onGuard(true);
     s.phase = 'memorize';
     save();
-    let left = seconds;
-    const count = el('span', { class: 'hw__count' }, left);
+    // Hold to read: the text shows only while one finger stays on the round spot (or the mouse button / Space is
+    // held on it), and the countdown only runs meanwhile. A second finger hides it again. With a finger pinned to
+    // the screen, a screenshot needs another hand, and the guard above still watches the other ways.
+    let shownMs = 0;
+    let lastTick = Date.now();
+    let holds = 0;
+    const count = el('span', { class: 'hw__count' }, seconds);
     const ready = el('button', { type: 'button', class: 'btn btn--outline' }, 'I’m ready');
-    reveal.replaceChildren(...[
+    const HOLD = 'Keep your finger here';
+    const HOLDING = 'Keep holding…';
+    const holdLabel = el('span', { class: 'hw__hold-label' }, 'Keep your finger here');
+    const hold = el('button', { type: 'button', class: 'hw__hold', 'aria-label': 'Keep your finger here' },
+      el('span', { class: 'hw__hold-dot', 'aria-hidden': 'true' }), holdLabel);
+    const box = el('div', { class: 'hw__window' },
+      el('div', { class: 'hw__secret', 'aria-hidden': 'true' }, ...[
+        el('p', { class: `hw__text hw__text--${lang()}`, lang: lang(), style: (BANKS[lang()] ?? {}).show ? `font-family:${BANKS[lang()].show}` : null }, secret().text),
+        secret().reading ? el('p', { class: 'hw__reading' }, secret().reading) : null].filter(Boolean)),
+      el('p', { class: 'hw__covered' }, 'Hidden until your finger is on the spot'));
+    reveal.replaceChildren(
+      el('p', { class: 'hw__nosnap' }, 'Screenshots are ', el('em', {}, 'strictly forbidden.'), ' Maître Pancake is watching, and he takes notes.'),
       el('p', { class: 'hw__eyebrow' }, 'Remember this'),
-      el('p', { class: `hw__text hw__text--${lang()}`, lang: lang(), style: (BANKS[lang()] ?? {}).show ? `font-family:${BANKS[lang()].show}` : null }, secret().text),
-      secret().reading ? el('p', { class: 'hw__reading' }, secret().reading) : null,
-      el('p', { class: 'hw__timer' }, 'Hidden in ', count, ' s'),
-      ready].filter(Boolean));   // a step without a reading would otherwise print "null"
-    const finish = () => { clearInterval(timer); onGuard(false); s.phase = 'write'; save(); after?.(); draw(); };
+      box,
+      hold,
+      el('p', { class: 'hw__timer' }, 'Hidden after ', count, ' s of looking'),
+      ready);
+    const onHold = new Set();          // fingers / mouse on the round spot
+    const elsewhere = new Set();       // any other finger on the screen
+    const off = new AbortController();
+    const setHeld = () => {
+      const held = (onHold.size > 0 || holds > 0) && elsewhere.size === 0 && !veiled;
+      reveal.classList.toggle('is-held', held);
+      box.querySelector('.hw__secret').setAttribute('aria-hidden', String(!held));
+      holdLabel.textContent = held ? HOLDING : HOLD;
+      return held;
+    };
+    const opts = { capture: true, passive: true, signal: off.signal };
+    window.addEventListener('pointerdown', (e) => { (hold.contains(e.target) ? onHold : elsewhere).add(e.pointerId); setHeld(); }, opts);
+    for (const name of ['pointerup', 'pointercancel']) {
+      window.addEventListener(name, (e) => { onHold.delete(e.pointerId); elsewhere.delete(e.pointerId); setHeld(); }, opts);
+    }
+    hold.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); holds = 1; setHeld(); } });
+    hold.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { holds = 0; setHeld(); } });
+    hold.addEventListener('blur', () => { holds = 0; setHeld(); });
+    hold.addEventListener('contextmenu', (e) => e.preventDefault());
+    const finish = () => { clearInterval(timer); off.abort(); onGuard(false); s.phase = 'write'; save(); after?.(); draw(); };
     ready.addEventListener('click', finish);
     timer = setInterval(() => {
-      if (!container.isConnected) { clearInterval(timer); onGuard(false); return; }
-      if (veiled) return;                                  // paused while the text is hidden
-      left--;
+      if (!container.isConnected) { clearInterval(timer); off.abort(); onGuard(false); return; }
+      const now = Date.now();
+      const step = Math.min(1000, now - lastTick);
+      lastTick = now;
+      if (!setHeld()) return;                              // the countdown only runs while the text is visible
+      shownMs += step;
+      const left = Math.max(0, seconds - Math.floor(shownMs / 1000));
       count.textContent = left;
       if (left <= 0) finish();
-    }, 1000);
+    }, 200);
     draw();
   }
   const showAgain = () => {
@@ -585,11 +661,12 @@ export function render(container, puzzle, api) {
 
   // ---- Checking ----
   checkBtn.addEventListener('click', () => {
-    if (s.phase !== 'write' || !s.cells.every((c) => c.length)) return;
+    if (s.phase !== 'write' || !s.cells.every((c, i) => filled(i))) return;
     checkBtn.disabled = true;
     feedback.info('Reading your writing…');
     setTimeout(async () => {                                 // let the message paint before the work
-      marks = await Promise.all(chars().map((ch, i) => recognise(s.cells[i], ch, lang())));
+      marks = await Promise.all(chars().map((ch, i) => (picked(i) ? picked(i) === ch.toLowerCase()
+        : recognise(s.cells[i], ch, lang()))));
       const bad = marks.filter((m) => !m).length;
       drawPreviews();
       updateButtons();
@@ -604,6 +681,7 @@ export function render(container, puzzle, api) {
   function stepDone() {
     s.step++;
     s.cells = null;
+    s.picked = {};
     s.typed = '';
     typeInput.value = '';
     marks = [];
@@ -658,6 +736,8 @@ export function render(container, puzzle, api) {
     }
     reveal.hidden = s.phase !== 'memorize';
     writeArea.hidden = s.phase !== 'write' || isKeyboard() || isCandidates();
+    alphaArea.hidden = !alphabetOn();
+    api.refreshHints?.();
     typeArea.hidden = s.phase !== 'write' || !isKeyboard();
     candArea.hidden = s.phase !== 'write' || !isCandidates();
     listenArea.hidden = !isListen() || !(s.phase === 'listening' || s.phase === 'choose');

@@ -6,7 +6,7 @@
     "eyebrow": "Memory and writing · three steps",
     "title": "Remember it, then *write it.*",
     "how": [
-      "A short phrase is shown for 30 seconds. Remember it.",
+      "Keep a finger on the gold spot to see a short phrase for 30 seconds. Remember it.",
       "Write it from memory: Russian first, then Mandarin.",
       "Last, pick the phrase you hear. All three steps open the door."
     ]
@@ -15,7 +15,8 @@
     "steps": [
       {
         "title": "Russian",
-        "language": "ru"
+        "language": "ru",
+        "alphabetHint": true
       },
       {
         "title": "Mandarin",
