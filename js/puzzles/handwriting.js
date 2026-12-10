@@ -15,6 +15,7 @@
 // answers.private.json: { "steps": [{ "text": "Я люблю тебя" },
 //                                    { "text": "我爱你", "also": ["我愛你"] }] }   (also: other accepted typings)
 
+import { away } from '../away-bus.js';
 import { el } from '../ui.js';
 import { formatChf } from '../credit.js';
 import { deobfuscate, obfuscate } from '../answers.js';
@@ -509,8 +510,48 @@ export function render(container, puzzle, api) {
   nextBtn.addEventListener('click', () => { if (s.cur < s.cells.length - 1) { s.cur++; save(); drawPad(); drawPreviews(); updateButtons(); } });
 
   // ---- Showing the text ----
+  // Screenshot guard. A web page can't block screenshots, but while the text is on screen it hides it the moment
+  // the app loses focus or goes to the background (app switcher, notification shade, assistant screenshot), on a
+  // three-finger touch (the swipe screenshot of many Android phones) and on the desktop screenshot keys; then
+  // Maître's pop-up asks if he just tried. The countdown pauses until he closes it. The plain buttons screenshot
+  // (power + volume down) can't be seen by a web page at all.
+  let veiled = false;
+  let caught = false;
+  const veil = () => {
+    if (s.phase !== 'memorize' || veiled) return;
+    veiled = true;
+    caught = true;
+    reveal.classList.add('is-veiled');
+    if (document.visibilityState === 'hidden') away.claimed = true;
+  };
+  const accuse = () => {
+    if (!caught || document.visibilityState === 'hidden' || !container.isConnected) return;
+    caught = false;
+    away.claimed = false;
+    const lift = () => { veiled = false; reveal.classList.remove('is-veiled'); };
+    if (!away.show || document.querySelector('dialog.away')) { lift(); return; }
+    away.show({ line: 'You didn’t just try to take a screenshot, *did you?*', button: 'Me? Never.', eyebrow: 'One small question', fact: 'The text is hidden and the countdown paused', mood: 'w5' });
+    document.querySelector('dialog.away')?.addEventListener('close', lift);
+  };
+  const guard = {
+    blur: () => veil(),
+    visibilitychange: () => (document.visibilityState === 'hidden' ? veil() : accuse()),
+    focus: () => accuse(),
+    keydown: (e) => { if (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey) || (e.key === 's' && e.metaKey && e.shiftKey)) { veil(); accuse(); } },
+    keyup: (e) => { if (e.key === 'PrintScreen') { veil(); accuse(); } },
+    touchstart: (e) => { if (e.touches.length >= 3) { veil(); setTimeout(accuse, 600); } },
+  };
+  const onGuard = (on) => {
+    for (const [name, fn] of Object.entries(guard)) {
+      const target = name === 'visibilitychange' || name.startsWith('key') ? document : window;
+      if (on) target.addEventListener(name, fn, { passive: true, capture: true });
+      else target.removeEventListener(name, fn, { capture: true });
+    }
+  };
+
   function showText(seconds, after) {
     clearInterval(timer);
+    onGuard(true);
     s.phase = 'memorize';
     save();
     let left = seconds;
@@ -522,10 +563,11 @@ export function render(container, puzzle, api) {
       secret().reading ? el('p', { class: 'hw__reading' }, secret().reading) : null,
       el('p', { class: 'hw__timer' }, 'Hidden in ', count, ' s'),
       ready].filter(Boolean));   // a step without a reading would otherwise print "null"
-    const finish = () => { clearInterval(timer); s.phase = 'write'; save(); after?.(); draw(); };
+    const finish = () => { clearInterval(timer); onGuard(false); s.phase = 'write'; save(); after?.(); draw(); };
     ready.addEventListener('click', finish);
     timer = setInterval(() => {
-      if (!container.isConnected) { clearInterval(timer); return; }
+      if (!container.isConnected) { clearInterval(timer); onGuard(false); return; }
+      if (veiled) return;                                  // paused while the text is hidden
       left--;
       count.textContent = left;
       if (left <= 0) finish();
