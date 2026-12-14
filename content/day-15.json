@@ -7,7 +7,7 @@
     "title": "Match every *fact.*",
     "how": [
       "Next to each fact, drag the right aircraft and the right picture into place, or tap two tiles to swap them.",
-      "Check tells you how many are right, not which.",
+      "Check only says whether everything is right, not how many.",
       "All ten right open the door."
     ]
   },
@@ -54,7 +54,7 @@
       "choice": "Aircraft",
       "picture": "Picture"
     },
-    "feedback": "count",
+    "feedback": "all",
     "credits": [
       {
         "by": "4300streetcar",

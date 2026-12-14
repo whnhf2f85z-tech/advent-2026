@@ -10,6 +10,7 @@
 //   "labels": { "fact": "Fact", "choice": "Aircraft", "picture": "Picture" },   // optional column titles
 //   "credits": [{ "by": "…", "license": "CC BY 2.0", "source": "https://…" }],   // optional, shown after solving
 //   "feedback": "count"                                 // "count" (default) | "positions" (also ticks right tiles)
+//                                                      // | "all" (only says whether everything is right)
 // }
 // answers.private.json: { "pairs": ["Airbus A380", …], "pictures": ["plane-07.jpg", …] }  (fact 1, fact 2, …)
 
@@ -198,6 +199,7 @@ export function render(container, puzzle, api) {
     }
     if (mode === 'positions') marked = true;
     draw();
+    if (mode === 'all') { feedback.no('Not quite: at least one name or picture is in the wrong place. Keep going!'); return; }
     const parts = [`${counts.name} of ${n} names`];
     if (hasPics) parts.push(`${counts.pic} of ${n} pictures`);
     feedback.no(`${parts.join(' and ')} are in the right place${marked ? ' (ticked)' : ''}. Keep going!`);
