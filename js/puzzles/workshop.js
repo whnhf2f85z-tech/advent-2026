@@ -133,7 +133,14 @@ export function render(container, puzzle, api) {
   const p = puzzle.payload ?? {};
   const { code, drawer: drawerAnswer } = secrets(puzzle);
   const digit = (colour) => code[DIALS.indexOf(colour)] ?? '?';
-  const hintsFor = (k) => p.hints?.[k] ?? [];
+  // A colour with a riddle (payload.riddles.<colour>): its puzzle gives the riddle instead of the digit, and he only
+  // finds out at the vault whether he guessed it. Its hints are a separate entry, offered once the riddle is found.
+  const riddle = (colour) => p.riddles?.[colour]?.text ? p.riddles[colour] : null;
+  const RK = 'riddle-';
+  const shown = (colour) => (riddle(colour) ? '?' : digit(colour));
+  const hintsFor = (k) => (k.startsWith(RK) ? riddle(k.slice(RK.length))?.hints ?? [] : p.hints?.[k] ?? []);
+  const hinted = (k) => HINTED[k] ?? (k.startsWith(RK) && COLOURS[k.slice(RK.length)]
+    ? { name: `${COLOURS[k.slice(RK.length)].name} riddle`, dot: COLOURS[k.slice(RK.length)].hex } : null);
   const tray = p.tray ?? DEFAULT_TRAY;
   const TR = tray.rows.length, TC = tray.cols.length;
   const editMode = /[?&]edit\b/.test(location.search);
@@ -150,7 +157,7 @@ export function render(container, puzzle, api) {
   const s = saved && saved.found ? { ...fresh(), ...saved } : fresh();
   if (!saved?.found) { s.seen = {}; }
   // Drafts from before the tray counted pralines (1 used to mean an empty space): start the tray afresh.
-  if (s.trayV !== 2) { s.tray = Array(TR * TC).fill(0); s.trayMode = 1; s.trayV = 2; }
+  if (s.trayV !== 2 || s.tray?.length !== TR * TC) { s.tray = Array(TR * TC).fill(0); s.trayMode = 1; s.trayV = 2; }
   const save = () => api.saveDraft(s);
   if (!saved?.found) save();
 
@@ -226,8 +233,8 @@ export function render(container, puzzle, api) {
 
   // ── Hints ──
   const opened = (k) => s.opened.includes(k);
-  function markOpened(k) { if (HINTED[k] && !opened(k)) { s.opened.push(k); save(); drawNudge(); } }
-  const solvedHint = (k) => ({ drawer: s.drawerOpen, chalk: !!s.found.gold, praline: !!s.found.burgundy, chess: !!s.found.green, photo: !!s.found.cream, vault: s.vault }[k]);
+  function markOpened(k) { if (hinted(k) && !opened(k)) { s.opened.push(k); save(); drawNudge(); } }
+  const solvedHint = (k) => (k.startsWith(RK) ? s.vault : { drawer: s.drawerOpen, chalk: !!s.found.gold, praline: !!s.found.burgundy, chess: !!s.found.green, photo: !!s.found.cream, vault: s.vault }[k]);
   const used = (k) => s.hints[k] ?? 0;
   const totalHints = () => Object.values(s.hints).reduce((a, b) => a + b, 0);
   let armed = null, armedUntil = 0;
@@ -279,8 +286,8 @@ export function render(container, puzzle, api) {
             isArmed ? hintButtonLabel(k) : `${N - u} hint${N - u === 1 ? '' : 's'} available`);
         }
         rows.push(el('li', { class: 'ws-nrow' },
-          el('span', { class: 'ws-nrow__dot', style: `background:${HINTED[k].dot}` }),
-          el('span', { class: 'ws-nrow__name' }, HINTED[k].name), state,
+          el('span', { class: 'ws-nrow__dot', style: `background:${hinted(k).dot}` }),
+          el('span', { class: 'ws-nrow__name' }, hinted(k).name), state,
           u ? el('ol', { class: 'ws-nrow__hints' }, ...hintsFor(k).slice(0, u).map((h) => el('li', {}, h))) : null));
       }
     }
@@ -297,12 +304,13 @@ export function render(container, puzzle, api) {
     const clues = [];
     if (s.clues.includes('note')) clues.push(['Pancake’s note', p.noteClue ?? 'One digit in each colour, around the workshop.']);
     if (s.clues.includes('recipe')) clues.push(['Recipe book, in the margin', p.recipe?.margin ?? 'Drawer: the three spices, lightest first.']);
+    for (const c of DIALS) if (s.found[c] && riddle(c)) clues.push([`${COLOURS[c].name} riddle`, riddle(c).text]);
     notebook.replaceChildren(
-      el('div', { class: 'ws-panelhead' }, el('span', { class: 'ws-label' }, 'Notebook'), el('span', { class: 'ws-count' }, `${n} of 4 digits`)),
+      el('div', { class: 'ws-panelhead' }, el('span', { class: 'ws-label' }, 'Notebook'), el('span', { class: 'ws-count' }, `${n} of 4 found`)),
       el('div', { class: 'ws-slots' }, ...DIALS.map((c) => el('div', {
         class: `ws-slot${s.found[c] ? ' is-found' : ''}${freshDigit === c && Date.now() < freshUntil ? ' is-new' : ''}`, style: `--c:${COLOURS[c].hex}`,
-        'aria-label': `${COLOURS[c].name}: ${s.found[c] ? digit(c) : 'not found yet'}`,
-      }, el('span', { class: 'ws-slot__digit' }, s.found[c] ? digit(c) : '·'), el('span', { class: 'ws-slot__name' }, COLOURS[c].name)))),
+        'aria-label': `${COLOURS[c].name}: ${s.found[c] ? (riddle(c) ? 'a riddle, in your clues' : digit(c)) : 'not found yet'}`,
+      }, el('span', { class: 'ws-slot__digit' }, s.found[c] ? shown(c) : '·'), el('span', { class: 'ws-slot__name' }, COLOURS[c].name)))),
       el('p', { class: 'ws-caption' }, 'In the order of the vault dials, left to right.'),
       el('div', { class: `ws-clues${cluesOpen ? ' is-open' : ''}` },
         el('button', { type: 'button', class: 'ws-clues__toggle', 'aria-expanded': String(cluesOpen), onclick: () => { cluesOpen = !cluesOpen; drawNotebook(); } },
@@ -383,12 +391,22 @@ export function render(container, puzzle, api) {
         body += `<g filter="url(#wsShadow)"><circle cx="${x}" cy="${y}" r="16.5" fill="url(#wsRim)"/>${ticks}<circle cx="${x}" cy="${y}" r="12.5" fill="${COLOURS[c].face}"/><circle cx="${x}" cy="${y}" r="12.5" fill="url(#wsFace)"/><rect x="${x - 1}" y="${y - 12}" width="2" height="5" rx="1" fill="${c === 'cream' || c === 'gold' ? '#3A2A10' : '#F3DFAE'}"/></g>`;
       });
     }
+    // What the torch shows on the chalkboard: the gold digit, or the gold riddle in a few glowing lines.
+    function chalkText(x, y, w, h) {
+      const glow = (t, ty, size) => `<text x="${x + w / 2}" y="${ty}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="${size}" fill="#F3DFAE" filter="url(#wsBlur2)">${t}</text>`
+        + `<text x="${x + w / 2}" y="${ty}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="${size}" fill="#E2C070">${t}</text>`;
+      if (!riddle('gold')) return glow(digit('gold'), 394, 128);
+      const words = riddle('gold').text.split(/\s+/), lines = [];
+      for (const wd of words) { const last = lines[lines.length - 1]; if (last && (last + ' ' + wd).length <= 15) lines[lines.length - 1] = `${last} ${wd}`; else lines.push(wd); }
+      const size = lines.length > 5 ? 30 : 38, lh = size * 1.15, top = y + h / 2 - ((lines.length - 1) * lh) / 2 + size / 3;
+      const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      return lines.map((l, i) => glow(esc(l), top + i * lh, size)).join('');
+    }
     if (wall.id === 'back' && s.found.gold && s.holding === 'torch') {
       const [x, y, w, h] = objects.back.chalk.rect;
       defs += '<filter id="wsBlur"><feGaussianBlur stdDeviation="14"/></filter><filter id="wsBlur2"><feGaussianBlur stdDeviation="5"/></filter>';
       body += `<rect x="${x + 10}" y="${y + 10}" width="${w - 20}" height="${h - 20}" rx="10" fill="#B9A3E8" opacity=".3" filter="url(#wsBlur)"/>`
-        + `<text x="425" y="394" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="128" fill="#F3DFAE" filter="url(#wsBlur2)">${digit('gold')}</text>`
-        + `<text x="425" y="394" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="128" fill="#E2C070">${digit('gold')}</text>`;
+        + chalkText(x, y, w, h);
     }
     for (const [x, y] of p.bulbs?.[wall.id] ?? []) body += `<circle class="ws-bulb" cx="${x}" cy="${y}" r="9" fill="url(#wsBulb)"/>`;
     if (p.bulbs?.[wall.id]?.length) defs += '<radialGradient id="wsBulb"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient>';
@@ -492,8 +510,8 @@ export function render(container, puzzle, api) {
   function useItem(item, id) {
     if (item === 'torch' && id === 'chalk') {
       markOpened('chalk');
-      if (!s.found.gold) { found('gold'); toast(`Under the torch, a gold ${digit('gold')} glows on the chalkboard. Added to your notebook.`); }
-      else toast(`The gold ${digit('gold')} still glows under the torch.`);
+      if (!s.found.gold) { found('gold'); toast(riddle('gold') ? `Under the torch, a riddle glows on the chalkboard: “${riddle('gold').text}” Copied to your notebook.` : `Under the torch, a gold ${digit('gold')} glows on the chalkboard. Added to your notebook.`, riddle('gold') ? 7000 : 4200); }
+      else toast(riddle('gold') ? `The riddle still glows under the torch: “${riddle('gold').text}”` : `The gold ${digit('gold')} still glows under the torch.`, riddle('gold') ? 7000 : 4200);
       drawRoom();
       return;
     }
@@ -510,11 +528,12 @@ export function render(container, puzzle, api) {
   function found(colour) {
     if (s.found[colour]) return;
     s.found[colour] = true;
+    if (riddle(colour)) markOpened(RK + colour);
     freshDigit = colour; freshUntil = Date.now() + 3500;
     save();
     drawNotebook(); drawNudge();
     setTimeout(() => { if (root.isConnected) drawNotebook(); }, 3600);
-    live.textContent = `${COLOURS[colour].name} digit found: ${digit(colour)}.`;
+    live.textContent = riddle(colour) ? `${COLOURS[colour].name} riddle found: ${riddle(colour).text}` : `${COLOURS[colour].name} digit found: ${digit(colour)}.`;
   }
 
   // ── Cards over the room ──
@@ -572,8 +591,8 @@ export function render(container, puzzle, api) {
     const host = room.querySelector('.ws-cardx');
     if (!host) { then?.(); return; }
     host.append(el('div', { class: 'ws-splash', style: `--c:${COLOURS[colour].hex}` },
-      el('span', { class: 'ws-splash__digit' }, digit(colour)),
-      el('span', { class: 'ws-splash__text' }, `${COLOURS[colour].name} digit`)));
+      el('span', { class: 'ws-splash__digit' }, shown(colour)),
+      el('span', { class: 'ws-splash__text' }, `${COLOURS[colour].name} ${riddle(colour) ? 'riddle' : 'digit'}`)));
     setTimeout(() => { then?.(); }, 1500);
   }
 
@@ -669,9 +688,9 @@ export function render(container, puzzle, api) {
         board, el('span', {}),
         el('div', { class: 'ch-files', 'aria-hidden': 'true' }, ...[...FILES].map((f) => el('span', {}, f)))));
     return shell({
-      colour: 'green', eyebrow: 'Chessboard · green digit', title: ['White to ', el('em', {}, 'mate in one.')], hintKey: 'chess',
+      colour: 'green', eyebrow: 'Chessboard · green digit', title: ['White to ', el('em', {}, 'mate in one.')], hintKey: s.chessDone && riddle('green') ? RK + 'green' : 'chess',
       body: el('div', {}, el('p', { class: 'ws-cardx__text' }, p.chess?.text ?? 'The rank of the square the mating piece lands on is the green digit.'), wrap,
-        el('p', { class: 'ws-msg', role: 'status' }, s.chessDone ? `Checkmate. The ${s.chessTo ?? ''} square: the green digit is ${digit('green')}.` : chessMsg)),
+        el('p', { class: 'ws-msg', role: 'status' }, ...[].concat(s.chessDone ? (riddle('green') ? ['Checkmate. Black’s king whispers a riddle: ', el('em', {}, riddle('green').text)] : `Checkmate. The ${s.chessTo ?? ''} square: the green digit is ${digit('green')}.`) : chessMsg))),
       controls: el('span', { class: 'ws-foothelp' }, 'Tap a piece, then where it goes.'),
     });
   }
@@ -687,7 +706,7 @@ export function render(container, puzzle, api) {
         if (game.isCheckmate()) {
           s.chessDone = true; s.chessFinal = game.fen(); s.chessTo = mv.to; save();
           drawCard();
-          splash('green', () => { found('green'); closeCard(); toast(`Checkmate. The green digit is ${digit('green')}. Added to your notebook.`); });
+          splash('green', () => { found('green'); closeCard(); toast(riddle('green') ? `Checkmate. A riddle: “${riddle('green').text}” Copied to your notebook.` : `Checkmate. The green digit is ${digit('green')}. Added to your notebook.`, riddle('green') ? 7000 : 4200); });
           return;
         }
         chessFen = game.fen(); chessMsg = 'Not mate: Black has a way out. The pieces go back.'; chessBusy = true;
@@ -701,6 +720,7 @@ export function render(container, puzzle, api) {
     drawCard();
   }
 
+  let dragDone = false;
   function pralineCard() {
     const isDone = !!s.found.burgundy;
     const cell = (r, c) => s.tray[r * TC + c];
@@ -708,10 +728,50 @@ export function render(container, puzzle, api) {
     const rowOk = (r) => sameRuns(runs(grid[r].map((v) => (v === 1 ? 1 : 0))), tray.rows[r]);
     const colOk = (c) => sameRuns(runs(grid.map((row) => (row[c] === 1 ? 1 : 0))), tray.cols[c]);
     const maxCol = Math.max(...tray.cols.map((x) => x.length));
-    const tbl = el('div', { class: 'ws-tray', style: `--tc:${TC};--tr:${TR};--cl:${maxCol}`, role: 'grid', 'aria-label': 'Praline tray' });
+    const tbl = el('div', { class: `ws-tray${TC > 7 ? ' is-big' : ''}`, style: `--tc:${TC};--tr:${TR};--cl:${maxCol}`, role: 'grid', 'aria-label': 'Praline tray' });
     tbl.append(el('span', { class: 'ws-tray__corner' }));
     tray.cols.forEach((cl, c) => tbl.append(el('span', { class: `ws-tray__colclue${colOk(c) ? ' is-ok' : ''}`, 'aria-hidden': 'true' },
       ...Array(maxCol - cl.length).fill(0).map(() => el('i', {}, ' ')), ...cl.map((n) => el('i', {}, n)))));
+    function settle(i) {
+      save();
+      const g = Array.from({ length: TR }, (_, rr) => Array.from({ length: TC }, (_, cc) => s.tray[rr * TC + cc]));
+      if (matchesClues(tray.rows, tray.cols, g)) { drawCard(); splash('burgundy', () => { found('burgundy'); closeCard(); toast(riddle('burgundy') ? `The pralines draw ${riddle('burgundy').picture ?? 'a picture'}, and under the tray a riddle: “${riddle('burgundy').text}” Copied to your notebook.` : `The pralines draw a ${digit('burgundy')}. Added to your notebook.`, riddle('burgundy') ? 7000 : 4200); }); return; }
+      drawCard();
+      room.querySelectorAll('.ws-cup')[i]?.focus();
+    }
+    // Drag to fill: slide a finger (or the mouse) across the cups to give them all the same mark as the first one.
+    let paint = null, dragged = false;
+    const cupAt = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ws-cup');
+    const mark = (b, v) => {
+      const i = +b.dataset.i;
+      s.tray[i] = v;
+      b.classList.toggle('is-praline', v === 1); b.classList.toggle('is-crossed', v === 2);
+    };
+    if (!isDone) {
+      tbl.addEventListener('pointerdown', (e) => {
+        const b = e.target.closest?.('.ws-cup');
+        if (!b || e.button > 0) return;
+        const v = s.tray[+b.dataset.i];
+        paint = { from: b, v: v === s.trayMode ? 0 : s.trayMode };
+        dragged = false;
+      });
+      tbl.addEventListener('pointermove', (e) => {
+        if (!paint) return;
+        const b = cupAt(e);
+        if (!b || !tbl.contains(b)) return;
+        if (!dragged && b === paint.from) return;
+        if (!dragged) { dragged = true; mark(paint.from, paint.v); }
+        mark(b, paint.v);
+      });
+      const end = () => {
+        if (!paint) return;
+        const was = dragged; paint = null; dragged = false;
+        if (was) { dragDone = true; setTimeout(() => { dragDone = false; }, 400); settle(-1); }
+      };
+      tbl.addEventListener('pointerup', end);
+      tbl.addEventListener('pointercancel', end);
+      tbl.addEventListener('lostpointercapture', end);
+    }
     for (let r = 0; r < TR; r++) {
       tbl.append(el('span', { class: `ws-tray__rowclue${rowOk(r) ? ' is-ok' : ''}`, 'aria-hidden': 'true' }, tray.rows[r].join(' ')));
       for (let c = 0; c < TC; c++) {
@@ -719,15 +779,13 @@ export function render(container, puzzle, api) {
         tbl.append(el('button', {
           type: 'button', class: `ws-cup${v === 1 ? ' is-praline' : v === 2 ? ' is-crossed' : ''}`, role: 'gridcell',
           'aria-label': `Row ${r + 1}, column ${c + 1}: ${v === 1 ? 'praline' : v === 2 ? 'ruled out' : 'empty'}. Clues: row ${tray.rows[r].join(' ')}, column ${tray.cols[c].join(' ')}`,
+          'data-i': String(r * TC + c),
           onclick: () => {
             if (isDone) return;
+            if (dragDone) { dragDone = false; return; }       // a drag already did it
             const i = r * TC + c;
             s.tray[i] = s.tray[i] === s.trayMode ? 0 : s.trayMode;
-            save();
-            const g = Array.from({ length: TR }, (_, rr) => Array.from({ length: TC }, (_, cc) => s.tray[rr * TC + cc]));
-            if (matchesClues(tray.rows, tray.cols, g)) { drawCard(); splash('burgundy', () => { found('burgundy'); closeCard(); toast(`The pralines draw a ${digit('burgundy')}. Added to your notebook.`); }); return; }
-            drawCard();
-            room.querySelectorAll('.ws-cup')[i]?.focus();
+            settle(i);
           },
         }));
       }
@@ -738,9 +796,9 @@ export function render(container, puzzle, api) {
         onclick: () => { s.trayMode = v; save(); drawCard(); },
       }, el('span', { class: `ws-seg__dot ws-seg__dot--${v === 1 ? 'praline' : 'cross'}`, 'aria-hidden': 'true' }), label)));
     return shell({
-      colour: 'burgundy', eyebrow: 'Praline box · burgundy digit', title: ['Fill the ', el('em', {}, 'tray.')],
-      body: el('div', {}, el('p', { class: 'ws-cardx__text' }, 'Each number is a run of pralines in that row or column, in order. Together they draw the digit.'), tbl),
-      controls: isDone ? el('span', { class: 'ws-foothelp' }, `The pralines draw a ${digit('burgundy')}.`) : seg,
+      colour: 'burgundy', eyebrow: 'Praline box · burgundy digit', title: ['Fill the ', el('em', {}, 'tray.')], hintKey: isDone && riddle('burgundy') ? RK + 'burgundy' : null,
+      body: el('div', {}, el('p', { class: 'ws-cardx__text' }, riddle('burgundy') ? 'Each number is a run of pralines in that row or column, in order. Together they draw a picture.' : 'Each number is a run of pralines in that row or column, in order. Together they draw the digit.'), tbl),
+      controls: isDone ? el('span', { class: 'ws-foothelp' }, riddle('burgundy') ? ['Under the tray: ', el('em', {}, riddle('burgundy').text)] : `The pralines draw a ${digit('burgundy')}.`) : seg,
     });
   }
 
@@ -772,14 +830,14 @@ export function render(container, puzzle, api) {
       }));
     }
     const back = el('div', { class: 'ws-photoback' },
-      el('span', { class: 'ws-photoback__digit' }, digit('cream')),
+      riddle('cream') ? el('p', { class: 'ws-photoback__riddle' }, riddle('cream').text) : el('span', { class: 'ws-photoback__digit' }, digit('cream')),
       p.photoLine ? el('p', { class: 'ws-photoback__line' }, p.photoLine) : null);
     const flip = el('div', { class: `ws-flip${s.photoDone && !flipAnim ? ' is-flipped' : ''}` }, el('div', { class: 'ws-flip__front' }, board), el('div', { class: 'ws-flip__back' }, back));
     if (flipAnim) { flipAnim = false; requestAnimationFrame(() => requestAnimationFrame(() => flip.classList.add('is-flipped'))); }
     return shell({
-      colour: 'cream', eyebrow: 'Torn photo · cream digit', title: ['Put the photo ', el('em', {}, 'back together.')], hintKey: 'photo',
+      colour: 'cream', eyebrow: 'Torn photo · cream digit', title: ['Put the photo ', el('em', {}, 'back together.')], hintKey: s.photoDone && riddle('cream') ? RK + 'cream' : 'photo',
       body: el('div', {}, el('p', { class: 'ws-cardx__text' }, s.photoDone ? 'Written on the back, in cream ink:' : 'Tap a tile next to the gap (or in its row or column) to slide it.'), flip),
-      controls: el('span', { class: 'ws-foothelp' }, s.photoDone ? `A cream ${digit('cream')}. Added to your notebook.` : `${s.photo.moves} move${s.photo.moves === 1 ? '' : 's'}`),
+      controls: el('span', { class: 'ws-foothelp' }, s.photoDone ? (riddle('cream') ? 'A riddle. Copied to your notebook.' : `A cream ${digit('cream')}. Added to your notebook.`) : `${s.photo.moves} move${s.photo.moves === 1 ? '' : 's'}`),
     });
   }
   function slide(pos) {
@@ -946,7 +1004,7 @@ export function validate(puzzle) {
     if (mates.length !== 1) errors.push(`the chess position needs exactly one mate in one (found ${mates.length})`);
     else if (code) {
       const g = new Chess(fen); const mv = g.move(mates[0]);
-      if (mv.to[1] !== code[0]) errors.push(`the chess mate lands on rank ${mv.to[1]}, but the green digit is ${code[0]}`);
+      if (!p.riddles?.green && mv.to[1] !== code[0]) errors.push(`the chess mate lands on rank ${mv.to[1]}, but the green digit is ${code[0]}`);
     }
   } catch (err) { errors.push(`chess: ${err.message}`); }
   return errors;

@@ -2291,6 +2291,13 @@ input, select { min-height: 44px; }
 .ws-tray__colclue i { font-style: normal; }
 .ws-tray__rowclue { display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; white-space: nowrap; }
 .ws-tray__colclue.is-ok, .ws-tray__rowclue.is-ok { color: #B8A888; }
+/* Bigger trays (more than 7 columns): cups shrink to fit a phone */
+.ws-tray.is-big { width: 100%; max-width: calc(64px + var(--tc) * 36px); margin: 0 auto; gap: 2px; font-size: 11px; line-height: 1.1;
+  grid-template-columns: auto repeat(var(--tc), minmax(0, 1fr)); grid-template-rows: auto repeat(var(--tr), auto); }
+.ws-tray.is-big .ws-cup { aspect-ratio: 1; height: auto; }
+.ws-tray { touch-action: none; -webkit-user-select: none; user-select: none; }   /* a finger slides across the cups to fill them */
+.ws-tray.is-big .ws-tray__rowclue { padding-right: 4px; }
+.ws-tray.is-big .ws-tray__colclue { font-size: 10.5px; }
 .ws-cup { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: #EFE3CC; cursor: pointer;
   box-shadow: inset 0 2px 5px rgba(94, 61, 39, .2); -webkit-tap-highlight-color: transparent; }
 .ws-cup.is-crossed { background-color: #F6EFE2; background-image: linear-gradient(45deg, transparent 47%, #B8A888 47% 53%, transparent 53%), linear-gradient(-45deg, transparent 47%, #B8A888 47% 53%, transparent 53%); background-size: 40% 40%; background-position: center; background-repeat: no-repeat; }
