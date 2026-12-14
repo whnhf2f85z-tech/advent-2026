@@ -47,7 +47,15 @@ export function render(container, puzzle, api) {
   // ---- State (persisted; a reload in the middle of an item counts as a miss) ----
   let s = api.loadDraft();
   if (!(s && Array.isArray(s.order) && s.order.length === perRound && s.order.every((i) => pool[i]))) s = null;
-  const newRound = (round = 1) => ({ order: shuffled([...pool.keys()]).slice(0, perRound), i: 0, hits: 0, misses: 0, round, phase: 'ready', hint: false });
+  // A new try draws the logos not seen yet first, then the ones seen longest ago. "seen" lists pool indices, the most
+  // recently shown last.
+  const newRound = (round = 1, seen = []) => {
+    const known = seen.filter((i) => pool[i]);
+    const fresh = shuffled([...pool.keys()].filter((i) => !known.includes(i)));
+    return { order: shuffled([...fresh, ...known].slice(0, perRound)), i: 0, hits: 0, misses: 0, round, phase: 'ready', hint: false, seen: known };
+  };
+  const shownSoFar = () => s.order.slice(0, Math.min(perRound, auto ? s.i : s.i + 1));
+  const seenAfter = () => { const shown = shownSoFar(); return [...(s.seen ?? []).filter((i) => !shown.includes(i)), ...shown]; };
   if (!s) s = api.isSolved() ? { ...newRound(), phase: 'won' } : newRound();
   const save = () => api.saveDraft(s.phase === 'won' ? null : s);
   let resumedMiss = false;
@@ -173,7 +181,7 @@ export function render(container, puzzle, api) {
   mainBtn.addEventListener('click', () => {
     if (s.phase === 'ready') return start();
     if (s.phase === 'result') { s.i++; return start(); }
-    if (s.phase === 'lost') { Object.assign(s, newRound(s.round + 1)); return start(); }
+    if (s.phase === 'lost') { Object.assign(s, newRound(s.round + 1, seenAfter())); return start(); }
     if (s.phase === 'won') { Object.assign(s, newRound()); return start(); }
   });
 
